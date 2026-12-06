@@ -1,0 +1,310 @@
+SL Micro 6 ANSSI-only rules: review candidates
+=============================================
+ANSSI commit c9aab86479958e072ac42ab7da09c86f37f5d82f; comparison HIPAA PR #15388 head cb9a07e91a0f990a42c36516b2ba6667ac0d6aa5.
+Input: the 226 distinct selected rules absent from compiled General, PCI-DSS 4 and HIPAA profiles.
+Selection alone is not applicability, and absence from another profile does not mean a rule is irrelevant.
+This is a source-based triage, not a scan of a SL Micro 6.1 host, a package repository, or a recommendation to remove a whole group.
+Levels show where a rule is selected, not where its underlying platform condition evaluates true.
+The HIPAA and PCI exclusions are comparisons, not proof of package unavailability or equivalent coverage.
+
+1. IPsec/Libreswan files
+------------------------
+All nine are guarded by package[libreswan]. The Micro mapping checks the RPM named libreswan, whereas SLE 16 maps this platform to strongswan-ipsec. If neither implementation is used, these can be excluded for that deployment, but they would lose future coverage and would not cover other implementations. See shared/applicability/package.yml and controls/anssi.yml R50.
+Rules: 9
+  directory_groupowner_etc_ipsecd [intermediary,enhanced,high] — Verify Group Who Owns /etc/ipsec.d Directory
+  directory_owner_etc_ipsecd [intermediary,enhanced,high] — Verify User Who Owns /etc/ipsec.d Directory
+  directory_permissions_etc_ipsecd [intermediary,enhanced,high] — Verify Permissions On /etc/ipsec.d Directory
+  file_groupowner_etc_ipsec_conf [intermediary,enhanced,high] — Verify Group Who Owns /etc/ipsec.conf File
+  file_groupowner_etc_ipsec_secrets [intermediary,enhanced,high] — Verify Group Who Owns /etc/ipsec.secrets File
+  file_owner_etc_ipsec_conf [intermediary,enhanced,high] — Verify User Who Owns /etc/ipsec.conf File
+  file_owner_etc_ipsec_secrets [intermediary,enhanced,high] — Verify User Who Owns /etc/ipsec.secrets File
+  file_permissions_etc_ipsec_conf [intermediary,enhanced,high] — Verify Permissions On /etc/ipsec.conf File
+  file_permissions_etc_ipsec_secrets [intermediary,enhanced,high] — Verify Permissions On /etc/ipsec.secrets File
+
+2. Firewall configuration directories
+-------------------------------------
+These check ownership, group or mode of /etc/iptables or /etc/nftables and are guarded by the named package, not by whether the particular directory is used. Confirm the actual firewall backend and paths. Absence of a package may make its checks not applicable; do not remove checks needed by a separately installed backend.
+Rules: 6
+  directory_groupowner_etc_iptables [intermediary,enhanced,high] — Verify Group Who Owns /etc/iptables Directory
+  directory_groupowner_etc_nftables [intermediary,enhanced,high] — Verify Group Who Owns /etc/nftables Directory
+  directory_owner_etc_iptables [intermediary,enhanced,high] — Verify User Who Owns /etc/iptables Directory
+  directory_owner_etc_nftables [intermediary,enhanced,high] — Verify User Who Owns /etc/nftables Directory
+  directory_permissions_etc_iptables [intermediary,enhanced,high] — Verify Permissions On /etc/iptables Directory
+  directory_permissions_etc_nftables [intermediary,enhanced,high] — Verify Permissions On /etc/nftables Directory
+
+3. rsyslog and postfix
+----------------------
+The HIPAA PR excludes rsyslog_remote_loghost and installing rsyslog/postfix; PCI excludes rsyslog file checks and installing postfix. Confirm the deployment's logging/mail architecture. The three rsyslog file rules are package-guarded, but several rsyslog configuration rules, rsyslog-gnutls installation and the postfix alias check are not guarded by the respective service package. Removing them without replacement can weaken ANSSI logging/notification coverage. See controls/anssi.yml R71 and R75.
+Rules: 9
+  package_rsyslog-gnutls_installed [enhanced,high] — Ensure rsyslog-gnutls is installed
+  postfix_client_configure_mail_alias [intermediary,enhanced,high] — Configure System to Forward All Mail For The Root Account
+  rsyslog_filecreatemode [enhanced,high] — Ensure rsyslog Default File Permissions Configured
+  rsyslog_files_groupownership [enhanced,high] — Ensure Log Files Are Owned By Appropriate Group
+  rsyslog_files_ownership [enhanced,high] — Ensure Log Files Are Owned By Appropriate User
+  rsyslog_files_permissions [enhanced,high] — Ensure System Log Files Have Correct Permissions
+  rsyslog_remote_loghost [enhanced,high] — Ensure Logs Sent To Remote Host
+  rsyslog_remote_tls [enhanced,high] — Configure TLS for rsyslog remote logging
+  rsyslog_remote_tls_cacert [enhanced,high] — Configure CA certificate for rsyslog remote logging
+
+4. Central authentication and polyinstantiation
+-----------------------------------------------
+SSSD/LDAP is relevant if remote directory authentication is used; local-only hosts may not need these checks. package_sssd_installed itself inherits package[sssd] applicability, so it may be not applicable when absent and does not reliably require installation. Polyinstantiation and pam_namespace are session isolation controls, not evidence that a package is installed: verify login/PAM/SELinux policy and deployment needs before excluding.
+Rules: 9
+  accounts_polyinstantiated_tmp [intermediary,enhanced,high] — Configure Polyinstantiation of /tmp Directories
+  accounts_polyinstantiated_var_tmp [intermediary,enhanced,high] — Configure Polyinstantiation of /var/tmp Directories
+  enable_pam_namespace [intermediary,enhanced,high] — Set Up a Private Namespace in PAM Configuration
+  package_sssd_installed [intermediary,enhanced,high] — Install the SSSD Package
+  sebool_polyinstantiation_enabled [intermediary,enhanced,high] — Configure the polyinstantiation_enabled SELinux Boolean
+  service_sssd_enabled [intermediary,enhanced,high] — Enable the SSSD Service
+  sssd_enable_pam_services [intermediary,enhanced,high] — Configure PAM in SSSD Services
+  sssd_ldap_configure_tls_reqcert [intermediary,enhanced,high] — Configure SSSD LDAP Backend Client to Demand a Valid Certificate from the Server
+  sssd_ldap_start_tls [intermediary,enhanced,high] — Configure SSSD LDAP Backend to Use TLS For All Transactions
+
+5. Removed package checks
+-------------------------
+talk and xinetd are excluded in both Micro PCI and the HIPAA PR. kea and sendmail are conditional server-package removal checks. Verify available RPM names and whether the corresponding service is allowed. A package being absent makes a removal check normally pass, not automatically irrelevant; alternative package names/services can escape these checks.
+Rules: 7
+  package_kea_removed [minimal,intermediary,enhanced,high] — Uninstall kea Package
+  package_sendmail_removed [minimal,intermediary,enhanced,high] — Uninstall Sendmail Package
+  package_setroubleshoot-plugins_removed [high] — Uninstall setroubleshoot-plugins Package
+  package_setroubleshoot-server_removed [high] — Uninstall setroubleshoot-server Package
+  package_talk-server_removed [minimal,intermediary,enhanced,high] — Uninstall talk-server Package
+  package_talk_removed [minimal,intermediary,enhanced,high] — Uninstall talk Package
+  package_xinetd_removed [minimal,intermediary,enhanced,high] — Uninstall xinetd package if not used by network services
+
+6. Password length and hashing
+------------------------------
+PASS_MIN_LEN and SHA_CRYPT_* do not automatically enforce PAM pwquality settings. Verify which tools use login.defs on Micro 6.1 and which hashing algorithm is active. The ANSSI PAM password-quality checks are distinct from these settings. This does not establish that the login.defs checks have no independent effect.
+Rules: 2
+  accounts_password_minlen_login_defs [minimal,intermediary,enhanced,high] — Set Password Minimum Length in login.defs
+  set_password_hashing_min_rounds_logindefs [minimal,intermediary,enhanced,high] — Set Password Hashing Rounds in /etc/login.defs
+
+7. Chrony and integrity notification
+------------------------------------
+The chrony allowlist rule requires one configured list member in the main file, while chronyd_specify_remote_server accepts a server or pool including configured source/conf directories. They overlap but are not equivalent. The chrony.keys checks are not package-guarded and need review if authenticated NTP keys are not used. aide_scan_notification depends on AIDE/systemd but describes cron/mail; verify the timer and actual notification path. Keep a working time and integrity monitoring design.
+Rules: 5
+  aide_scan_notification [high] — Configure Notification of Post-AIDE Scan Details
+  chronyd_configure_pool_and_server [enhanced,high] — Chrony Configure Pool and Server
+  file_groupowner_etc_chrony_keys [intermediary,enhanced,high] — Verify Group Who Owns /etc/chrony.keys File
+  file_owner_etc_chrony_keys [intermediary,enhanced,high] — Verify User Who Owns /etc/chrony.keys File
+  file_permissions_etc_chrony_keys [intermediary,enhanced,high] — Verify Permissions On /etc/chrony.keys File
+
+8. EFI, mounts and filesystem layout
+------------------------------------
+UEFI checks target /boot/efi/EFI/sles/{grub.cfg,user.cfg} and have UEFI/GRUB applicability: verify those actual files and password layout. Partition and mount checks assume particular mountpoints/options, which may not match the transactional/Btrfs Micro deployment and may affect container workloads. Absence of a separate partition is not by itself evidence that ANSSI's objective is satisfied. Verify with findmnt and the deployment design before excluding or remediating.
+Rules: 18
+  file_groupowner_efi_grub2_cfg [enhanced,high] — Verify the UEFI Boot Loader grub.cfg Group Ownership
+  file_groupowner_efi_user_cfg [enhanced,high] — Verify /boot/efi/EFI/sles/user.cfg Group Ownership
+  file_owner_efi_grub2_cfg [enhanced,high] — Verify the UEFI Boot Loader grub.cfg User Ownership
+  file_owner_efi_user_cfg [enhanced,high] — Verify /boot/efi/EFI/sles/user.cfg User Ownership
+  file_permissions_efi_grub2_cfg [enhanced,high] — Verify the UEFI Boot Loader grub.cfg Permissions
+  file_permissions_efi_user_cfg [enhanced,high] — Verify /boot/efi/EFI/sles/user.cfg Permissions
+  mount_option_boot_noexec [intermediary,enhanced,high] — Add noexec Option to /boot
+  mount_option_boot_nosuid [intermediary,enhanced,high] — Add nosuid Option to /boot
+  mount_option_home_noexec [intermediary,enhanced,high] — Add noexec Option to /home
+  mount_option_nodev_nonroot_local_partitions [intermediary,enhanced,high] — Add nodev Option to Non-Root Local Partitions
+  mount_option_opt_nosuid [intermediary,enhanced,high] — Add nosuid Option to /opt
+  mount_option_srv_nosuid [intermediary,enhanced,high] — Add nosuid Option to /srv
+  mount_option_var_noexec [intermediary,enhanced,high] — Add noexec Option to /var
+  partition_for_boot [intermediary,enhanced,high] — Ensure /boot Located On Separate Partition
+  partition_for_opt [intermediary,enhanced,high] — Ensure /opt Located On Separate Partition
+  partition_for_srv [intermediary,enhanced,high] — Ensure /srv Located On Separate Partition
+  partition_for_usr [intermediary,enhanced,high] — Ensure /usr Located On Separate Partition
+  systemd_tmp_mount_enabled [intermediary,enhanced,high] — Ensure tmp.mount Unit Is Enabled
+
+9. Kernel build configuration
+-----------------------------
+These are vendor kernel build configuration checks, not ordinary runtime settings. They inspect /boot/config-* and generally cannot be remediated by the profile. Some options are architecture-, kernel-version-, dependency- or vendor-specific; several rules have only a generic system_with_kernel platform. Verify the shipped configuration and actual support; do not automatically exclude an option merely because it fails or is absent. See shared/templates/kernel_build_config/oval.template.
+Rules: 57
+  kernel_config_acpi_custom_method [high] — Do not allow ACPI methods to be inserted/replaced at run time
+  kernel_config_binfmt_misc [high] — Disable kernel support for MISC binaries
+  kernel_config_bug [high] — Enable support for BUG()
+  kernel_config_bug_on_data_corruption [high] — Trigger a kernel BUG when data corruption is detected
+  kernel_config_compat_brk [high] — Disable compatibility with brk()
+  kernel_config_compat_vdso [high] — Disable the 32-bit vDSO
+  kernel_config_debug_credentials [high] — Enable checks on credential management
+  kernel_config_debug_fs [high] — Disable kernel debugfs
+  kernel_config_debug_list [high] — Enable checks on linked list manipulation
+  kernel_config_debug_notifiers [high] — Enable checks on notifier call chains
+  kernel_config_debug_sg [high] — Enable checks on scatter-gather (SG) table operations
+  kernel_config_debug_wx [high] — Warn on W+X mappings found at boot
+  kernel_config_default_mmap_min_addr [high] — Configure Low Address Space To Protect From User Allocation
+  kernel_config_devkmem [high] — Disable /dev/kmem virtual device support
+  kernel_config_fortify_source [high] — Harden common str/mem functions against buffer overflows
+  kernel_config_hardened_usercopy [high] — Harden memory copies between kernel and userspace
+  kernel_config_hardened_usercopy_fallback [high] — Do not allow usercopy whitelist violations to fallback to object size
+  kernel_config_hibernation [high] — Disable hibernation
+  kernel_config_ia32_emulation [high] — Disable IA32 emulation
+  kernel_config_kexec [high] — Disable kexec system call
+  kernel_config_legacy_ptys [high] — Disable legacy (BSD) PTY support
+  kernel_config_legacy_vsyscall_none [high] — Disable vsyscall mapping
+  kernel_config_legacy_vsyscall_xonly [high] — Disable vsyscall emulate execution only
+  kernel_config_module_sig [high] — Enable module signature verification
+  kernel_config_module_sig_all [high] — Enable automatic signing of all modules
+  kernel_config_module_sig_force [high] — Require modules to be validly signed
+  kernel_config_module_sig_hash [high] — Specify the hash to use when signing modules
+  kernel_config_module_sig_key [high] — Specify module signing key to use
+  kernel_config_module_sig_sha512 [high] — Sign kernel modules with SHA-512
+  kernel_config_page_poisoning [high] — Enable poison of pages after freeing
+  kernel_config_page_poisoning_no_sanity [high] — Enable poison without sanity check
+  kernel_config_page_poisoning_zero [high] — Use zero for poisoning instead of debugging value
+  kernel_config_page_table_isolation [high] — Remove the kernel mapping in user mode
+  kernel_config_panic_on_oops [high] — Kernel panic oops
+  kernel_config_panic_timeout [high] — Kernel panic timeout
+  kernel_config_proc_kcore [high] — Disable support for /proc/kkcore
+  kernel_config_randomize_base [high] — Randomize the address of the kernel image (KASLR)
+  kernel_config_randomize_memory [high] — Randomize the kernel memory sections
+  kernel_config_retpoline [high] — Avoid speculative indirect branches in kernel
+  kernel_config_sched_stack_end_check [high] — Detect stack corruption on calls to schedule()
+  kernel_config_seccomp [high] — Enable seccomp to safely compute untrusted bytecode
+  kernel_config_seccomp_filter [high] — Enable use of Berkeley Packet Filter with seccomp
+  kernel_config_security [high] — Enable different security models
+  kernel_config_security_dmesg_restrict [high] — Restrict unprivileged access to the kernel syslog
+  kernel_config_security_writable_hooks [high] — Disable mutable hooks
+  kernel_config_security_yama [high] — Enable Yama support
+  kernel_config_slab_freelist_hardened [high] — Harden slab freelist metadata
+  kernel_config_slab_freelist_random [high] — Randomize slab freelist
+  kernel_config_slub_debug [high] — Enable SLUB debugging support
+  kernel_config_stackprotector [high] — Stack Protector buffer overflow detection
+  kernel_config_stackprotector_strong [high] — Strong Stack Protector
+  kernel_config_strict_kernel_rwx [high] — Make the kernel text and rodata read-only
+  kernel_config_strict_module_rwx [high] — Make the module text and rodata read-only
+  kernel_config_syn_cookies [high] — Enable TCP/IP syncookie support
+  kernel_config_unmap_kernel_at_el0 [high] — Unmap kernel when running in userspace (aka KAISER)
+  kernel_config_vmap_stack [high] — User a virtually-mapped stack
+  kernel_config_x86_vsyscall_emulation [high] — Disable x86 vsyscall emulation
+
+10. Kernel boot arguments, architecture and runtime
+---------------------------------------------------
+Boot arguments and hardware mitigations depend on architecture, hardware and kernel support. install_PAE_kernel_on_x86-32 is excluded by Micro PCI and may not apply to a 64-bit Micro deployment; prefer_64bit_os is a separate check. sysctl_kernel_modules_disabled can disrupt boot/installation and explicitly has no automatic remediation. Network/IPv6 sysctls may affect routing or workloads; verify role and interfaces before changing or excluding.
+Rules: 50
+  grub2_enable_iommu_force [enhanced,high] — IOMMU configuration directive
+  grub2_l1tf_argument [intermediary,enhanced,high] — Configure L1 Terminal Fault mitigations
+  grub2_mce_argument [intermediary,enhanced,high] — Force kernel panic on uncorrected MCEs
+  grub2_mds_argument [intermediary,enhanced,high] — Configure Microarchitectural Data Sampling mitigation
+  grub2_nosmap_argument_absent [enhanced,high] — Ensure SMAP is not disabled during boot
+  grub2_nosmep_argument_absent [enhanced,high] — Ensure SMEP is not disabled during boot
+  grub2_page_alloc_shuffle_argument [intermediary,enhanced,high] — Enable randomization of the page allocator
+  grub2_page_poison_argument [intermediary,enhanced,high] — Enable page allocator poisoning
+  grub2_pti_argument [intermediary,enhanced,high] — Enable Kernel Page-Table Isolation (KPTI)
+  grub2_rng_core_default_quality_argument [intermediary,enhanced,high] — Configure the confidence in TPM for entropy
+  grub2_slab_nomerge_argument [intermediary,enhanced,high] — Disable merging of slabs with similar size
+  grub2_slub_debug_argument [intermediary,enhanced,high] — Enable SLUB/SLAB allocator poisoning
+  grub2_spec_store_bypass_disable_argument [intermediary,enhanced,high] — Configure Speculative Store Bypass Mitigation
+  grub2_spectre_v2_argument [intermediary,enhanced,high] — Enforce Spectre v2 mitigation
+  install_PAE_kernel_on_x86-32 [enhanced,high] — Install PAE Kernel on Supported 32-bit x86 Systems
+  prefer_64bit_os [enhanced,high] — Prefer to use a 64-bit Operating System when supported
+  sysctl_fs_protected_fifos [intermediary,enhanced,high] — Enable Kernel Parameter to Enforce DAC on FIFOs
+  sysctl_fs_protected_regular [intermediary,enhanced,high] — Enable Kernel Parameter to Enforce DAC on Regular files
+  sysctl_kernel_modules_disabled [enhanced,high] — Disable loading and unloading of kernel modules
+  sysctl_kernel_panic_on_oops [intermediary,enhanced,high] — Kernel panic on oops
+  sysctl_kernel_perf_cpu_time_max_percent [intermediary,enhanced,high] — Limit CPU consumption of the Perf system
+  sysctl_kernel_perf_event_max_sample_rate [intermediary,enhanced,high] — Limit sampling frequency of the Perf system
+  sysctl_kernel_perf_event_paranoid [intermediary,enhanced,high] — Disallow kernel profiling by unprivileged users
+  sysctl_kernel_pid_max [intermediary,enhanced,high] — Configure maximum number of process identifiers
+  sysctl_kernel_sysrq [intermediary,enhanced,high] — Disallow magic SysRq key
+  sysctl_kernel_unprivileged_bpf_disabled [intermediary,enhanced,high] — Disable Access to Network bpf() Syscall From Unprivileged Processes
+  sysctl_net_core_bpf_jit_harden [intermediary,enhanced,high] — Harden the operation of the BPF just-in-time compiler
+  sysctl_net_ipv4_conf_all_accept_local [intermediary,enhanced,high] — Disable Accepting Packets Routed Between Local Interfaces
+  sysctl_net_ipv4_conf_all_arp_filter [intermediary,enhanced,high] — Configure ARP filtering for All IPv4 Interfaces
+  sysctl_net_ipv4_conf_all_arp_ignore [intermediary,enhanced,high] — Configure Response Mode of ARP Requests for All IPv4 Interfaces
+  sysctl_net_ipv4_conf_all_drop_gratuitous_arp [intermediary,enhanced,high] — Drop Gratuitous ARP frames on All IPv4 Interfaces
+  sysctl_net_ipv4_conf_all_route_localnet [intermediary,enhanced,high] — Prevent Routing External Traffic to Local Loopback on All IPv4 Interfaces
+  sysctl_net_ipv4_conf_all_shared_media [intermediary,enhanced,high] — Configure Sending and Accepting Shared Media Redirects for All IPv4 Interfaces
+  sysctl_net_ipv4_conf_default_rp_filter [intermediary,enhanced,high] — Enable Kernel Parameter to Use Reverse Path Filtering on all IPv4 Interfaces by Default
+  sysctl_net_ipv4_conf_default_shared_media [intermediary,enhanced,high] — Configure Sending and Accepting Shared Media Redirects by Default
+  sysctl_net_ipv4_ip_local_port_range [intermediary,enhanced,high] — Set Kernel Parameter to Increase Local Port Range
+  sysctl_net_ipv4_tcp_rfc1337 [intermediary,enhanced,high] — Enable Kernel Parameter to Use TCP RFC 1337 on IPv4 Interfaces
+  sysctl_net_ipv6_conf_all_accept_ra_defrtr [intermediary,enhanced,high] — Configure Accepting Default Router in Router Advertisements on All IPv6 Interfaces
+  sysctl_net_ipv6_conf_all_accept_ra_pinfo [intermediary,enhanced,high] — Configure Accepting Prefix Information in Router Advertisements on All IPv6 Interfaces
+  sysctl_net_ipv6_conf_all_accept_ra_rtr_pref [intermediary,enhanced,high] — Configure Accepting Router Preference in Router Advertisements on All IPv6 Interfaces
+  sysctl_net_ipv6_conf_all_autoconf [intermediary,enhanced,high] — Configure Auto Configuration on All IPv6 Interfaces
+  sysctl_net_ipv6_conf_all_max_addresses [intermediary,enhanced,high] — Configure Maximum Number of Autoconfigured Addresses on All IPv6 Interfaces
+  sysctl_net_ipv6_conf_all_router_solicitations [intermediary,enhanced,high] — Configure Denying Router Solicitations on All IPv6 Interfaces
+  sysctl_net_ipv6_conf_default_accept_ra_defrtr [intermediary,enhanced,high] — Configure Accepting Default Router in Router Advertisements on All IPv6 Interfaces By Default
+  sysctl_net_ipv6_conf_default_accept_ra_pinfo [intermediary,enhanced,high] — Configure Accepting Prefix Information in Router Advertisements on All IPv6 Interfaces By Default
+  sysctl_net_ipv6_conf_default_accept_ra_rtr_pref [intermediary,enhanced,high] — Configure Accepting Router Preference in Router Advertisements on All IPv6 Interfaces By Default
+  sysctl_net_ipv6_conf_default_autoconf [intermediary,enhanced,high] — Configure Auto Configuration on All IPv6 Interfaces By Default
+  sysctl_net_ipv6_conf_default_max_addresses [intermediary,enhanced,high] — Configure Maximum Number of Autoconfigured Addresses on All IPv6 Interfaces By Default
+  sysctl_net_ipv6_conf_default_router_solicitations [intermediary,enhanced,high] — Configure Denying Router Solicitations on All IPv6 Interfaces By Default
+  sysctl_vm_mmap_min_addr [intermediary,enhanced,high] — Prevent applications from mapping low portion of virtual memory
+
+11. SELinux, audit tools, user-specific files and other optional files
+----------------------------------------------------------------------
+SELinux boolean rules depend on the active SELinux policy; audit command rules depend on audit and the target executable. User home checks depend on local-user use. Check /etc/crypttab, System.map and the named paths for the image and security requirements. Missing optional files or executables do not by themselves justify removing all related security coverage.
+Rules: 21
+  accounts_users_home_files_groupownership [intermediary,enhanced,high] — All User Files and Directories In The Home Directory Must Be Group-Owned By The Primary Group
+  accounts_users_home_files_ownership [intermediary,enhanced,high] — All User Files and Directories In The Home Directory Must Have a Valid Owner
+  accounts_users_home_files_permissions [intermediary,enhanced,high] — All User Files and Directories In The Home Directory Must Have Mode 0750 Or Less Permissive
+  audit_rules_dac_modification_umount2 [enhanced,high] — Record Events that Modify the System's Discretionary Access Controls - umount2
+  audit_rules_privileged_commands_insmod [enhanced,high] — Ensure auditd Collects Information on the Use of Privileged Commands - insmod
+  audit_rules_privileged_commands_modprobe [enhanced,high] — Ensure auditd Collects Information on the Use of Privileged Commands - modprobe
+  audit_rules_privileged_commands_rmmod [enhanced,high] — Ensure auditd Collects Information on the Use of Privileged Commands - rmmod
+  directory_groupowner_etc_selinux [intermediary,enhanced,high] — Verify Group Who Owns /etc/selinux Directory
+  directory_owner_etc_selinux [intermediary,enhanced,high] — Verify User Who Owns /etc/selinux Directory
+  directory_permissions_etc_selinux [intermediary,enhanced,high] — Verify Permissions On /etc/selinux Directory
+  file_groupowner_etc_crypttab [intermediary,enhanced,high] — Verify Group Who Owns /etc/crypttab File
+  file_groupowner_etc_sestatus_conf [intermediary,enhanced,high] — Verify Group Who Owns /etc/sestatus.conf File
+  file_groupowner_systemmap [enhanced,high] — Verify Group Who Owns System.map Files
+  file_owner_etc_crypttab [intermediary,enhanced,high] — Verify User Who Owns /etc/crypttab File
+  file_owner_etc_sestatus_conf [intermediary,enhanced,high] — Verify User Who Owns /etc/sestatus.conf File
+  file_owner_systemmap [enhanced,high] — Verify User Who Owns System.map Files
+  file_permissions_etc_crypttab [intermediary,enhanced,high] — Verify Permissions On /etc/crypttab File
+  file_permissions_etc_sestatus_conf [intermediary,enhanced,high] — Verify Permissions On /etc/sestatus.conf File
+  file_permissions_systemmap [enhanced,high] — Verify Permissions on System.map Files
+  sebool_deny_execmem [high] — Configure the deny_execmem SELinux Boolean
+  sebool_ssh_sysadm_login [high] — Disable the ssh_sysadm_login SELinux Boolean
+
+12. Sudo policies and automated management
+------------------------------------------
+These enforce different sudo policies rather than duplicate package checks. In particular requiretty can disrupt non-interactive administration, and noexec can disrupt commands that spawn processes. Verify actual automation and administrator workflows, and weigh any exceptions against ANSSI controls.
+Rules: 9
+  sudo_add_env_reset [intermediary,enhanced,high] — Ensure sudo Runs In A Minimal Environment - sudo env_reset
+  sudo_add_ignore_dot [intermediary,enhanced,high] — Ensure sudo Ignores Commands In Current Dir - sudo ignore_dot
+  sudo_add_noexec [intermediary,enhanced,high] — Ensure Privileged Escalated Commands Cannot Execute Other Commands - sudo NOEXEC
+  sudo_add_requiretty [intermediary,enhanced,high] — Ensure Only Users Logged In To Real tty Can Execute Sudo - sudo requiretty
+  sudo_add_umask [intermediary,enhanced,high] — Ensure sudo umask is appropriate - sudo umask
+  sudo_dedicated_group [enhanced,high] — Ensure a dedicated group owns sudo
+  sudoers_explicit_command_args [intermediary,enhanced,high] — Explicit arguments in sudo specifications
+  sudoers_no_command_negation [intermediary,enhanced,high] — Don't define allowed commands in sudoers by means of exclusion
+  sudoers_no_root_target [intermediary,enhanced,high] — Don't target root user in the sudoers file
+
+13. Other ANSSI-only selections
+-------------------------------
+No specific Micro-irrelevance candidate was established in this screen for the following rules. This is not a finding that they have been validated on Micro 6.1; review relevant requirements and deployed configuration.
+Rules: 24
+  accounts_password_pam_ocredit [minimal,intermediary,enhanced,high] — Ensure PAM Enforces Password Requirements - Minimum Special Characters
+  accounts_password_pam_ucredit [minimal,intermediary,enhanced,high] — Ensure PAM Enforces Password Requirements - Minimum Uppercase Characters
+  accounts_password_set_max_life_root [minimal,intermediary,enhanced,high] — Set Root Account Password Maximum Age
+  accounts_passwords_pam_faillock_interval [minimal,intermediary,enhanced,high] — Set Interval For Counting Failed Password Attempts
+  accounts_passwords_pam_faillock_unlock_time [minimal,intermediary,enhanced,high] — Set Lockout Time for Failed Password Attempts
+  aide_verify_acls [high] — Configure AIDE to Verify Access Control Lists (ACLs)
+  dir_perms_world_writable_root_owned [minimal,intermediary,enhanced,high] — Ensure All World-Writable Directories Are Owned by root User
+  dir_system_commands_group_root_owned [intermediary,enhanced,high] — Verify that system commands directories have root as a group owner
+  dir_system_commands_root_owned [intermediary,enhanced,high] — Verify that system commands directories have root ownership
+  directory_groupowner_etc_sudoersd [intermediary,enhanced,high] — Verify Group Who Owns /etc/sudoers.d Directory
+  directory_groupowner_etc_sysctld [intermediary,enhanced,high] — Verify Group Who Owns /etc/sysctl.d Directory
+  directory_owner_etc_sudoersd [intermediary,enhanced,high] — Verify User Who Owns /etc/sudoers.d Directory
+  directory_owner_etc_sysctld [intermediary,enhanced,high] — Verify User Who Owns /etc/sysctl.d Directory
+  directory_permissions_etc_sudoersd [intermediary,enhanced,high] — Verify Permissions On /etc/sudoers.d Directory
+  directory_permissions_etc_sysctld [intermediary,enhanced,high] — Verify Permissions On /etc/sysctl.d Directory
+  file_groupowner_etc_sudoers [intermediary,enhanced,high] — Verify Group Who Owns /etc/sudoers File
+  file_groupownership_system_commands_dirs [intermediary,enhanced,high] — Verify that system commands files are group owned by root or a system account
+  file_owner_etc_sudoers [intermediary,enhanced,high] — Verify User Who Owns /etc/sudoers File
+  file_ownership_binary_dirs [intermediary,enhanced,high] — Verify that System Executables Have Root Ownership
+  file_permissions_binary_dirs [intermediary,enhanced,high] — Verify that System Executables Have Restrictive Permissions
+  file_permissions_etc_sudoers [intermediary,enhanced,high] — Verify Permissions On /etc/sudoers File
+  file_permissions_unauthorized_sgid [minimal,intermediary,enhanced,high] — Ensure All SGID Executables Are Authorized
+  file_permissions_unauthorized_suid [minimal,intermediary,enhanced,high] — Ensure All SUID Executables Are Authorized
+  service_chronyd_enabled [enhanced,high] — The Chronyd service is enabled
+
+Additional related finding outside the 226-rule input:
+accounts_password_pam_retry is selected by existing profiles too. Its current shared OVAL treats slmicro6 as system-auth and extends enable_authselect, whereas SLE 15/16 use common-password; the retry rule needs Micro-specific review. See its oval/shared.xml and rule.yml.
+
+Useful read-only target checks (run on the SL Micro 6.1 host):
+  rpm -qa | grep -Ei 'libreswan|strongswan|iptables|nftables|rsyslog|postfix|sssd|chrony|aide'
+  findmnt -o TARGET,SOURCE,FSTYPE,OPTIONS
+  uname -m; uname -r; ls /boot/config-*
+  systemctl is-enabled rsyslog.service postfix.service sssd.service chronyd.service
+  grep -nE '^[[:space:]]*(server|pool|sourcedir|confdir)' /etc/chrony.conf
+Review any matching confdir/sourcedir files and installed services separately. Commands reveal state, not ANSSI compliance.
