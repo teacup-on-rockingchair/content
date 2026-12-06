@@ -1,0 +1,381 @@
+rule,levels,oval,bash,ansible,manual_ocil,platform
+accounts_password_minlen_login_defs,"minimal, intermediary, enhanced, high",yes,NO,NO,yes,package[shadow-utils]; system_with_kernel
+accounts_password_pam_dcredit,"minimal, intermediary, enhanced, high",yes,yes,yes,yes,package[libpwquality]; system_with_kernel
+accounts_password_pam_lcredit,"minimal, intermediary, enhanced, high",yes,yes,yes,yes,package[libpwquality]; system_with_kernel
+accounts_password_pam_minclass,"minimal, intermediary, enhanced, high",yes,yes,yes,yes,package[libpwquality]; system_with_kernel
+accounts_password_pam_minlen,"minimal, intermediary, enhanced, high",yes,yes,yes,yes,package[libpwquality]; system_with_kernel
+accounts_password_pam_ocredit,"minimal, intermediary, enhanced, high",yes,yes,yes,yes,package[libpwquality]; system_with_kernel
+accounts_password_pam_pwhistory_remember,"minimal, intermediary, enhanced, high",yes,yes,yes,yes,package[pam]; system_with_kernel
+accounts_password_pam_retry,"minimal, intermediary, enhanced, high",yes,yes,NO,yes,package[libpwquality]; system_with_kernel
+accounts_password_pam_ucredit,"minimal, intermediary, enhanced, high",yes,yes,yes,yes,package[libpwquality]; system_with_kernel
+accounts_password_set_max_life_root,"minimal, intermediary, enhanced, high",yes,NO,NO,yes,system_with_kernel
+accounts_passwords_pam_faillock_deny,"minimal, intermediary, enhanced, high",yes,yes,NO,yes,package[pam]; system_with_kernel
+accounts_passwords_pam_faillock_deny_root,"minimal, intermediary, enhanced, high",yes,NO,NO,yes,package[pam]; system_with_kernel
+accounts_passwords_pam_faillock_interval,"minimal, intermediary, enhanced, high",yes,yes,NO,yes,package[pam]; system_with_kernel
+accounts_passwords_pam_faillock_unlock_time,"minimal, intermediary, enhanced, high",yes,yes,NO,yes,package[pam]; system_with_kernel
+accounts_polyinstantiated_tmp,"intermediary, enhanced, high",yes,yes,NO,yes,system_with_kernel
+accounts_polyinstantiated_var_tmp,"intermediary, enhanced, high",yes,yes,NO,yes,system_with_kernel
+accounts_tmout,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+accounts_umask_etc_bashrc,"enhanced, high",yes,yes,yes,yes,package[bash]
+accounts_umask_etc_login_defs,"enhanced, high",yes,yes,yes,yes,package[shadow-utils] and system_with_kernel
+accounts_umask_etc_profile,"enhanced, high",yes,yes,yes,yes,
+accounts_user_dot_group_ownership,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+accounts_user_dot_user_ownership,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+accounts_users_home_files_groupownership,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+accounts_users_home_files_ownership,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+accounts_users_home_files_permissions,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+aide_build_database,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+aide_periodic_checking_systemd_timer,high,yes,yes,yes,yes,machine and package[aide] and package[systemd]; system_with_kernel
+aide_scan_notification,high,yes,yes,yes,yes,package[aide] and package[systemd]; system_with_kernel
+aide_verify_acls,high,yes,yes,yes,yes,system_with_kernel
+audit_rules_dac_modification_chmod,"enhanced, high",yes,yes,yes,yes,not aarch64_arch; system_with_kernel; package[audit]
+audit_rules_dac_modification_chown,"enhanced, high",yes,yes,yes,yes,not aarch64_arch; system_with_kernel; package[audit]
+audit_rules_dac_modification_fchmod,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_dac_modification_fchmodat,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_dac_modification_fchmodat2,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_dac_modification_fchown,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_dac_modification_fchownat,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_dac_modification_fremovexattr,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_dac_modification_fsetxattr,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_dac_modification_lchown,"enhanced, high",yes,yes,yes,yes,not aarch64_arch; system_with_kernel; package[audit]
+audit_rules_dac_modification_lremovexattr,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_dac_modification_lsetxattr,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_dac_modification_removexattr,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_dac_modification_setxattr,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_dac_modification_umount2,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_file_deletion_events_rename,"enhanced, high",yes,yes,yes,yes,not aarch64_arch; system_with_kernel; package[audit]
+audit_rules_file_deletion_events_renameat,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_file_deletion_events_renameat2,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_file_deletion_events_rmdir,"enhanced, high",yes,yes,yes,yes,not aarch64_arch; system_with_kernel; package[audit]
+audit_rules_file_deletion_events_unlink,"enhanced, high",yes,yes,yes,yes,not aarch64_arch; system_with_kernel; package[audit]
+audit_rules_file_deletion_events_unlinkat,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_kernel_module_loading_delete,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_kernel_module_loading_finit,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_kernel_module_loading_init,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_login_events_faillock,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_login_events_lastlog,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_mac_modification,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_mac_modification_etc_selinux,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_media_export,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_networkconfig_modification,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_privileged_commands,"enhanced, high",yes,yes,NO,yes,system_with_kernel; package[audit]
+audit_rules_privileged_commands_insmod,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_privileged_commands_kmod,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_privileged_commands_modprobe,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_privileged_commands_rmmod,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_privileged_commands_sudo,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_session_events_btmp,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_session_events_utmp,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_session_events_wtmp,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_sysadmin_actions,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_time_adjtimex,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_time_clock_settime,"enhanced, high",yes,NO,yes,yes,system_with_kernel; package[audit]
+audit_rules_time_stime,"enhanced, high",yes,yes,yes,yes,not aarch64_arch and not s390x_arch; system_with_kernel; package[audit]
+audit_rules_time_watch_localtime,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_unsuccessful_file_modification_creat,"enhanced, high",yes,yes,yes,yes,not aarch64_arch; system_with_kernel; package[audit]
+audit_rules_unsuccessful_file_modification_ftruncate,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_unsuccessful_file_modification_open,"enhanced, high",yes,yes,yes,yes,not aarch64_arch; system_with_kernel; package[audit]
+audit_rules_unsuccessful_file_modification_openat,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_unsuccessful_file_modification_truncate,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_usergroup_modification_group,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_usergroup_modification_gshadow,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_usergroup_modification_opasswd,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_usergroup_modification_passwd,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_rules_usergroup_modification_shadow,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+audit_sudo_log_events,"enhanced, high",yes,yes,yes,yes,system_with_kernel; package[audit]
+chronyd_configure_pool_and_server,"enhanced, high",yes,yes,yes,yes,package[chrony]; system_with_kernel
+chronyd_specify_remote_server,"enhanced, high",yes,yes,yes,yes,package[chrony]; system_with_kernel
+dir_perms_world_writable_root_owned,"minimal, intermediary, enhanced, high",yes,yes,yes,yes,
+dir_perms_world_writable_sticky_bits,"minimal, intermediary, enhanced, high",yes,yes,yes,yes,
+dir_system_commands_group_root_owned,"intermediary, enhanced, high",yes,yes,yes,yes,
+dir_system_commands_root_owned,"intermediary, enhanced, high",yes,yes,yes,yes,
+directory_groupowner_etc_iptables,"intermediary, enhanced, high",yes,yes,yes,yes,package[iptables]
+directory_groupowner_etc_nftables,"intermediary, enhanced, high",yes,yes,yes,yes,package[nftables]
+directory_groupowner_etc_selinux,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+directory_groupowner_etc_sudoersd,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+directory_groupowner_etc_sysctld,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+directory_owner_etc_iptables,"intermediary, enhanced, high",yes,yes,yes,yes,package[iptables]
+directory_owner_etc_nftables,"intermediary, enhanced, high",yes,yes,yes,yes,package[nftables]
+directory_owner_etc_selinux,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+directory_owner_etc_sudoersd,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+directory_owner_etc_sysctld,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+directory_permissions_etc_iptables,"intermediary, enhanced, high",yes,yes,yes,yes,package[iptables]
+directory_permissions_etc_nftables,"intermediary, enhanced, high",yes,yes,yes,yes,package[nftables]
+directory_permissions_etc_selinux,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+directory_permissions_etc_sudoersd,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+directory_permissions_etc_sysctld,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+enable_pam_namespace,"intermediary, enhanced, high",yes,yes,yes,yes,package[pam] and system_with_kernel
+ensure_gpgcheck_globally_activated,"minimal, intermediary, enhanced, high",yes,yes,yes,yes,package[zypper]
+ensure_gpgcheck_local_packages,"minimal, intermediary, enhanced, high",yes,yes,yes,yes,package[zypper]
+ensure_gpgcheck_never_disabled,"minimal, intermediary, enhanced, high",yes,yes,yes,yes,
+ensure_logrotate_activated,"enhanced, high",yes,yes,yes,yes,package[logrotate]; system_with_kernel
+file_groupowner_efi_grub2_cfg,"enhanced, high",yes,yes,yes,yes,grub2 and system_with_kernel; uefi
+file_groupowner_efi_user_cfg,"enhanced, high",yes,yes,yes,yes,grub2 and system_with_kernel; uefi
+file_groupowner_etc_chrony_keys,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+file_groupowner_etc_crypttab,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+file_groupowner_etc_group,"intermediary, enhanced, high",yes,yes,yes,yes,
+file_groupowner_etc_gshadow,"intermediary, enhanced, high",yes,yes,yes,yes,
+file_groupowner_etc_passwd,"intermediary, enhanced, high",yes,yes,yes,yes,
+file_groupowner_etc_sestatus_conf,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+file_groupowner_etc_shadow,"intermediary, enhanced, high",yes,yes,yes,yes,
+file_groupowner_etc_shells,"intermediary, enhanced, high",yes,yes,yes,yes,
+file_groupowner_etc_sudoers,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+file_groupowner_grub2_cfg,"enhanced, high",yes,yes,yes,yes,not container; grub2 and system_with_kernel; non-uefi
+file_groupowner_sshd_config,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+file_groupowner_systemmap,"enhanced, high",yes,yes,yes,yes,system_with_kernel
+file_groupownership_sshd_private_key,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+file_groupownership_sshd_pub_key,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+file_groupownership_system_commands_dirs,"intermediary, enhanced, high",yes,yes,yes,yes,
+file_owner_efi_grub2_cfg,"enhanced, high",yes,yes,yes,yes,grub2 and system_with_kernel; uefi
+file_owner_efi_user_cfg,"enhanced, high",yes,yes,yes,yes,grub2 and system_with_kernel; uefi
+file_owner_etc_chrony_keys,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+file_owner_etc_crypttab,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+file_owner_etc_group,"intermediary, enhanced, high",yes,yes,yes,yes,
+file_owner_etc_gshadow,"intermediary, enhanced, high",yes,yes,yes,yes,
+file_owner_etc_passwd,"intermediary, enhanced, high",yes,yes,yes,yes,
+file_owner_etc_sestatus_conf,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+file_owner_etc_shadow,"intermediary, enhanced, high",yes,yes,yes,yes,
+file_owner_etc_shells,"intermediary, enhanced, high",yes,yes,yes,yes,
+file_owner_etc_sudoers,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+file_owner_grub2_cfg,"enhanced, high",yes,yes,yes,yes,not container; grub2 and system_with_kernel; non-uefi
+file_owner_sshd_config,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+file_owner_systemmap,"enhanced, high",yes,yes,yes,yes,system_with_kernel
+file_ownership_binary_dirs,"intermediary, enhanced, high",yes,yes,yes,yes,
+file_ownership_sshd_private_key,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+file_ownership_sshd_pub_key,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+file_permission_user_init_files,"intermediary, enhanced, high",yes,yes,yes,yes,
+file_permissions_binary_dirs,"intermediary, enhanced, high",yes,yes,yes,yes,
+file_permissions_efi_grub2_cfg,"enhanced, high",yes,yes,yes,yes,grub2 and system_with_kernel; uefi
+file_permissions_efi_user_cfg,"enhanced, high",yes,yes,yes,yes,grub2 and system_with_kernel; uefi
+file_permissions_etc_chrony_keys,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+file_permissions_etc_crypttab,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+file_permissions_etc_group,"intermediary, enhanced, high",yes,yes,yes,yes,
+file_permissions_etc_gshadow,"intermediary, enhanced, high",yes,yes,yes,yes,
+file_permissions_etc_passwd,"intermediary, enhanced, high",yes,yes,yes,yes,
+file_permissions_etc_sestatus_conf,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+file_permissions_etc_shadow,"intermediary, enhanced, high",yes,yes,yes,yes,
+file_permissions_etc_shells,"intermediary, enhanced, high",yes,yes,yes,yes,
+file_permissions_etc_sudoers,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+file_permissions_grub2_cfg,"enhanced, high",yes,yes,yes,yes,not container; grub2 and system_with_kernel; non-uefi
+file_permissions_sshd_config,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+file_permissions_sshd_private_key,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+file_permissions_sshd_pub_key,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+file_permissions_systemmap,"enhanced, high",yes,yes,yes,yes,system_with_kernel
+file_permissions_unauthorized_sgid,"minimal, intermediary, enhanced, high",yes,NO,NO,yes,
+file_permissions_unauthorized_suid,"minimal, intermediary, enhanced, high",yes,NO,NO,yes,
+file_permissions_unauthorized_world_writable,"minimal, intermediary, enhanced, high",yes,yes,NO,yes,
+file_permissions_ungroupowned,"minimal, intermediary, enhanced, high",yes,NO,NO,yes,
+grub2_enable_iommu_force,"enhanced, high",yes,yes,yes,yes,grub2 and system_with_kernel
+grub2_l1tf_argument,"intermediary, enhanced, high",yes,yes,yes,yes,grub2 and system_with_kernel
+grub2_mce_argument,"intermediary, enhanced, high",yes,yes,yes,yes,grub2 and system_with_kernel
+grub2_mds_argument,"intermediary, enhanced, high",yes,yes,yes,yes,grub2 and system_with_kernel
+grub2_nosmap_argument_absent,"enhanced, high",yes,NO,NO,yes,grub2 and system_with_kernel
+grub2_nosmep_argument_absent,"enhanced, high",yes,NO,NO,yes,grub2 and system_with_kernel
+grub2_page_alloc_shuffle_argument,"intermediary, enhanced, high",yes,yes,yes,yes,grub2 and system_with_kernel
+grub2_page_poison_argument,"intermediary, enhanced, high",yes,yes,yes,yes,grub2; system_with_kernel
+grub2_password,"intermediary, enhanced, high",yes,NO,NO,yes,not container; grub2 and system_with_kernel; non-uefi
+grub2_pti_argument,"intermediary, enhanced, high",yes,yes,yes,yes,grub2 and system_with_kernel
+grub2_rng_core_default_quality_argument,"intermediary, enhanced, high",yes,yes,yes,yes,grub2 and system_with_kernel
+grub2_slab_nomerge_argument,"intermediary, enhanced, high",yes,yes,yes,yes,grub2 and system_with_kernel
+grub2_slub_debug_argument,"intermediary, enhanced, high",yes,yes,yes,yes,grub2; system_with_kernel
+grub2_spec_store_bypass_disable_argument,"intermediary, enhanced, high",yes,yes,yes,yes,grub2 and system_with_kernel
+grub2_spectre_v2_argument,"intermediary, enhanced, high",yes,yes,yes,yes,grub2 and system_with_kernel
+grub2_uefi_password,"intermediary, enhanced, high",yes,NO,NO,yes,grub2 and system_with_kernel; uefi
+install_PAE_kernel_on_x86-32,"enhanced, high",yes,NO,NO,no,system_with_kernel
+kernel_config_acpi_custom_method,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_binfmt_misc,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_bug,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_bug_on_data_corruption,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_compat_brk,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_compat_vdso,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_debug_credentials,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_debug_fs,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_debug_list,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_debug_notifiers,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_debug_sg,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_debug_wx,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_default_mmap_min_addr,high,yes,NO,NO,yes,x86_64_arch or aarch64_arch; system_with_kernel
+kernel_config_devkmem,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_fortify_source,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_hardened_usercopy,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_hardened_usercopy_fallback,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_hibernation,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_ia32_emulation,high,yes,NO,NO,yes,x86_64_arch; system_with_kernel
+kernel_config_kexec,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_legacy_ptys,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_legacy_vsyscall_none,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_legacy_vsyscall_xonly,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_module_sig,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_module_sig_all,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_module_sig_force,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_module_sig_hash,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_module_sig_key,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_module_sig_sha512,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_page_poisoning,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_page_poisoning_no_sanity,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_page_poisoning_zero,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_page_table_isolation,high,yes,NO,NO,yes,x86_64_arch; system_with_kernel
+kernel_config_panic_on_oops,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_panic_timeout,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_proc_kcore,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_randomize_base,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_randomize_memory,high,yes,NO,NO,yes,x86_64_arch; system_with_kernel
+kernel_config_retpoline,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_sched_stack_end_check,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_seccomp,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_seccomp_filter,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_security,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_security_dmesg_restrict,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_security_writable_hooks,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_security_yama,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_slab_freelist_hardened,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_slab_freelist_random,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_slub_debug,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_stackprotector,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_stackprotector_strong,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_strict_kernel_rwx,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_strict_module_rwx,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_syn_cookies,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_unmap_kernel_at_el0,high,yes,NO,NO,yes,aarch64_arch; system_with_kernel
+kernel_config_vmap_stack,high,yes,NO,NO,yes,system_with_kernel
+kernel_config_x86_vsyscall_emulation,high,yes,NO,NO,yes,system_with_kernel
+logind_session_timeout,"intermediary, enhanced, high",yes,yes,yes,yes,os_linux[sles]>=15; os_linux[rhel]>=8.7 and os_linux[rhel]!=9.0; os_linux[ol]>=8.7; system_with_kernel
+mount_option_boot_noexec,"intermediary, enhanced, high",yes,yes,yes,yes,not container and not bootc
+mount_option_boot_nosuid,"intermediary, enhanced, high",yes,yes,yes,yes,not container and not bootc
+mount_option_home_noexec,"intermediary, enhanced, high",yes,yes,yes,yes,not container and not bootc
+mount_option_home_nosuid,"intermediary, enhanced, high",yes,yes,yes,yes,mount[home]; not container and not bootc
+mount_option_nodev_nonroot_local_partitions,"intermediary, enhanced, high",yes,yes,yes,yes,not container and not bootc
+mount_option_opt_nosuid,"intermediary, enhanced, high",yes,yes,yes,yes,mount[opt]; not container and not bootc
+mount_option_srv_nosuid,"intermediary, enhanced, high",yes,yes,yes,yes,mount[srv]; not container and not bootc
+mount_option_tmp_noexec,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel; not container and not bootc
+mount_option_tmp_nosuid,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel; not container and not bootc
+mount_option_var_log_noexec,"intermediary, enhanced, high",yes,yes,yes,yes,mount[var-log]; not container and not bootc
+mount_option_var_log_nosuid,"intermediary, enhanced, high",yes,yes,yes,yes,mount[var-log]; not container and not bootc
+mount_option_var_noexec,"intermediary, enhanced, high",yes,yes,yes,yes,mount[var]; not container and not bootc
+mount_option_var_nosuid,"intermediary, enhanced, high",yes,yes,yes,yes,mount[var]; not container and not bootc
+mount_option_var_tmp_noexec,"intermediary, enhanced, high",yes,yes,yes,yes,mount[var-tmp]; not container and not bootc
+mount_option_var_tmp_nosuid,"intermediary, enhanced, high",yes,yes,yes,yes,mount[var-tmp]; not container and not bootc
+no_direct_root_logins,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+no_files_unowned_by_user,"minimal, intermediary, enhanced, high",yes,NO,NO,yes,system_with_kernel
+package_aide_installed,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+package_audit_installed,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+package_chrony_installed,"enhanced, high",yes,yes,yes,yes,system_with_kernel
+package_dhcp_removed,"minimal, intermediary, enhanced, high",yes,yes,yes,yes,
+package_logrotate_installed,"enhanced, high",yes,yes,yes,yes,system_with_kernel
+package_rsyslog-gnutls_installed,"enhanced, high",yes,yes,yes,yes,system_with_kernel
+package_sendmail_removed,"minimal, intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+package_setroubleshoot-plugins_removed,high,yes,yes,yes,yes,system_with_kernel
+package_setroubleshoot-server_removed,high,yes,yes,yes,yes,system_with_kernel
+package_setroubleshoot_removed,high,yes,yes,yes,no,system_with_kernel
+package_sssd_installed,"intermediary, enhanced, high",yes,yes,yes,yes,package[sssd]
+package_sudo_installed,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+package_telnet-server_removed,"minimal, intermediary, enhanced, high",yes,yes,yes,yes,
+package_telnet_removed,"minimal, intermediary, enhanced, high",yes,yes,yes,yes,
+package_tftp-server_removed,"minimal, intermediary, enhanced, high",yes,yes,yes,yes,
+package_tftp_removed,"minimal, intermediary, enhanced, high",yes,yes,yes,yes,
+partition_for_boot,"intermediary, enhanced, high",yes,NO,NO,yes,not container and not bootc
+partition_for_home,"intermediary, enhanced, high",yes,NO,NO,yes,not container and not bootc
+partition_for_opt,"intermediary, enhanced, high",yes,NO,NO,yes,not container and not bootc
+partition_for_srv,"intermediary, enhanced, high",yes,NO,NO,yes,not container and not bootc
+partition_for_usr,"intermediary, enhanced, high",yes,NO,NO,yes,not container and not bootc
+partition_for_var,"intermediary, enhanced, high",yes,NO,NO,yes,not container and not bootc
+partition_for_var_log,"intermediary, enhanced, high",yes,NO,NO,yes,not container and not bootc
+partition_for_var_log_audit,"enhanced, high",yes,NO,NO,yes,not container and not bootc
+partition_for_var_tmp,"intermediary, enhanced, high",yes,NO,NO,yes,not container and not bootc
+postfix_client_configure_mail_alias,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+postfix_network_listening_disabled,"intermediary, enhanced, high",yes,NO,NO,yes,package[postfix]; system_with_kernel
+prefer_64bit_os,"enhanced, high",yes,NO,NO,yes,
+rsyslog_filecreatemode,"enhanced, high",yes,yes,yes,yes,system_with_kernel
+rsyslog_files_groupownership,"enhanced, high",yes,yes,yes,yes,package[rsyslog]; system_with_kernel
+rsyslog_files_ownership,"enhanced, high",yes,yes,yes,yes,package[rsyslog]; system_with_kernel
+rsyslog_files_permissions,"enhanced, high",yes,yes,yes,yes,package[rsyslog]; system_with_kernel
+rsyslog_remote_loghost,"enhanced, high",yes,NO,NO,yes,system_with_kernel
+rsyslog_remote_tls,"enhanced, high",yes,NO,NO,yes,system_with_kernel
+rsyslog_remote_tls_cacert,"enhanced, high",yes,NO,NO,yes,system_with_kernel
+sebool_deny_execmem,high,yes,NO,NO,yes,system_with_kernel; selinux or bootc or osbuild
+sebool_polyinstantiation_enabled,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel; selinux or bootc or osbuild
+sebool_selinuxuser_execheap,high,yes,yes,yes,yes,system_with_kernel; selinux or bootc or osbuild
+sebool_selinuxuser_execstack,high,yes,yes,yes,yes,system_with_kernel; selinux or bootc or osbuild
+sebool_ssh_sysadm_login,high,yes,yes,yes,yes,system_with_kernel; selinux or bootc or osbuild
+security_patches_up_to_date,"minimal, intermediary, enhanced, high",external,yes,yes,no,
+selinux_policytype,"enhanced, high",yes,yes,yes,yes,system_with_kernel
+selinux_state,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+service_auditd_enabled,"intermediary, enhanced, high",yes,yes,yes,yes,package[audit]; system_with_kernel
+service_chronyd_enabled,"enhanced, high",yes,yes,yes,yes,package[chrony]; system_with_kernel
+service_chronyd_or_ntpd_enabled,"enhanced, high",yes,NO,NO,yes,system_with_kernel
+service_sssd_enabled,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel and package[sssd]; package[sssd]
+set_password_hashing_algorithm_systemauth,"minimal, intermediary, enhanced, high",yes,yes,yes,yes,package[pam]; system_with_kernel
+set_password_hashing_min_rounds_logindefs,"minimal, intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sshd_disable_root_login,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sssd_enable_pam_services,"intermediary, enhanced, high",yes,NO,yes,yes,package[sssd]
+sssd_ldap_configure_tls_reqcert,"intermediary, enhanced, high",yes,NO,NO,yes,sssd-ldap; system_with_kernel; package[sssd]
+sssd_ldap_start_tls,"intermediary, enhanced, high",yes,NO,NO,yes,sssd-ldap; system_with_kernel; package[sssd]
+sudo_add_env_reset,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sudo_add_ignore_dot,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sudo_add_noexec,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sudo_add_requiretty,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sudo_add_umask,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sudo_add_use_pty,"intermediary, enhanced, high",yes,yes,yes,yes,package[sudo]; system_with_kernel
+sudo_dedicated_group,"enhanced, high",yes,NO,NO,yes,system_with_kernel
+sudoers_explicit_command_args,"intermediary, enhanced, high",yes,NO,NO,yes,package[sudo]; system_with_kernel
+sudoers_no_command_negation,"intermediary, enhanced, high",yes,NO,NO,yes,package[sudo]; system_with_kernel
+sudoers_no_root_target,"intermediary, enhanced, high",yes,NO,NO,yes,package[sudo]; system_with_kernel
+sysctl_fs_protected_fifos,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_fs_protected_hardlinks,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_fs_protected_regular,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_fs_protected_symlinks,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_fs_suid_dumpable,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel; system_with_kernel
+sysctl_kernel_dmesg_restrict,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_kernel_kptr_restrict,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_kernel_modules_disabled,"enhanced, high",yes,NO,NO,yes,system_with_kernel
+sysctl_kernel_panic_on_oops,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_kernel_perf_cpu_time_max_percent,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_kernel_perf_event_max_sample_rate,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_kernel_perf_event_paranoid,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_kernel_pid_max,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_kernel_randomize_va_space,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_kernel_sysrq,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_kernel_unprivileged_bpf_disabled,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_kernel_yama_ptrace_scope,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_net_core_bpf_jit_harden,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_net_ipv4_conf_all_accept_local,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_net_ipv4_conf_all_accept_redirects,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_net_ipv4_conf_all_accept_source_route,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_net_ipv4_conf_all_arp_filter,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_net_ipv4_conf_all_arp_ignore,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_net_ipv4_conf_all_drop_gratuitous_arp,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_net_ipv4_conf_all_route_localnet,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_net_ipv4_conf_all_rp_filter,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_net_ipv4_conf_all_secure_redirects,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_net_ipv4_conf_all_send_redirects,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_net_ipv4_conf_all_shared_media,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_net_ipv4_conf_default_accept_redirects,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_net_ipv4_conf_default_accept_source_route,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_net_ipv4_conf_default_rp_filter,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_net_ipv4_conf_default_secure_redirects,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_net_ipv4_conf_default_send_redirects,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_net_ipv4_conf_default_shared_media,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_net_ipv4_icmp_ignore_bogus_error_responses,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_net_ipv4_ip_forward,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_net_ipv4_ip_local_port_range,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_net_ipv4_tcp_rfc1337,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_net_ipv4_tcp_syncookies,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+sysctl_net_ipv6_conf_all_accept_ra_defrtr,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel; ipv6[enabled]
+sysctl_net_ipv6_conf_all_accept_ra_pinfo,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel; ipv6[enabled]
+sysctl_net_ipv6_conf_all_accept_ra_rtr_pref,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel; ipv6[enabled]
+sysctl_net_ipv6_conf_all_accept_redirects,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel; ipv6[enabled]
+sysctl_net_ipv6_conf_all_accept_source_route,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel; ipv6[enabled]
+sysctl_net_ipv6_conf_all_autoconf,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel; ipv6[enabled]
+sysctl_net_ipv6_conf_all_max_addresses,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel; ipv6[enabled]
+sysctl_net_ipv6_conf_all_router_solicitations,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel; ipv6[enabled]
+sysctl_net_ipv6_conf_default_accept_ra_defrtr,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel; ipv6[enabled]
+sysctl_net_ipv6_conf_default_accept_ra_pinfo,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel; ipv6[enabled]
+sysctl_net_ipv6_conf_default_accept_ra_rtr_pref,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel; ipv6[enabled]
+sysctl_net_ipv6_conf_default_accept_redirects,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel; ipv6[enabled]
+sysctl_net_ipv6_conf_default_accept_source_route,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel; ipv6[enabled]
+sysctl_net_ipv6_conf_default_autoconf,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel; ipv6[enabled]
+sysctl_net_ipv6_conf_default_max_addresses,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel; ipv6[enabled]
+sysctl_net_ipv6_conf_default_router_solicitations,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel; ipv6[enabled]
+sysctl_vm_mmap_min_addr,"intermediary, enhanced, high",yes,yes,yes,yes,system_with_kernel
+systemd_tmp_mount_enabled,"intermediary, enhanced, high",yes,yes,yes,yes,not container and not bootc
+timer_logrotate_enabled,"enhanced, high",yes,yes,yes,yes,package[logrotate]; system_with_kernel

@@ -1,0 +1,654 @@
+SL Micro 6 ANSSI: OVAL and remediation support inventory
+========================================================
+Source: teacup-on-rockingchair/content, anssi_slmicro6
+Commit: c24ee996fe8daac60b68b5578586707bee0c423a
+IMPORTANT: the high profile at this commit is invalid YAML (line 89 missing
+a closing quote). This inventory uses a temporary local quote-only correction;
+the GitHub branch was not changed. Selection at high is therefore conditional
+on that correction.
+
+Compiled selections: minimal=33, intermediary=219, enhanced=313, high=380
+Distinct selected rules: 380
+No OVAL reference: 0; external OVAL: 1;
+no emitted Bash: 94; no emitted Ansible: 100.
+
+A check/fix is 'yes' when the rule's generated XCCDF contains that check/fix.
+OVAL 'external' means a reference to a feed, not an embedded definition;
+the feed's availability and scanner compatibility were not validated.
+This measures availability, not correctness, applicability, completeness,
+safe operation on Micro, or whether the rule passes. Manual/OCIL availability
+is also recorded; NO does not automatically mean one should be implemented.
+Platform conditions can make emitted content not applicable on a given host.
+The CSV lists every selected rule, its levels and each support indicator.
+
+PRIORITY MANUAL REVIEW (known observations, not an exhaustive audit)
+====================================================================
+enable_pam_namespace [intermediary, enhanced, high]: Bash appends to
+/etc/pam.d/login even when it does not exist. On the observed Micro system
+this shadows the vendor's complete /usr/lib/pam.d/login and breaks login.
+Ansible uses create: false and fails if the local file is absent. OVAL checks
+the local file rather than the effective vendor fallback. Fix and test with
+full PAM stacks and recovery access before applying.
+
+accounts_password_pam_retry: generated Micro description/check targets
+/etc/pam.d/system-auth and depends on authselect rather than using SUSE
+common-password. Review the OVAL and Bash fix; Ansible is not emitted.
+
+accounts_passwords_pam_faillock_deny_root: OVAL refers to system-auth; review
+against SUSE common-auth and effective faillock configuration. Neither Bash
+nor Ansible is emitted. Assess account-lockout risk before any remediation.
+
+accounts_password_pam_{dcredit,lcredit,minclass,minlen,ocredit,ucredit}:
+their OVAL references pwquality.conf and common-password. Verify the actual
+RPM providing pam_pwquality.so, module activation and config precedence.
+A package applicability mapping is not proof the module is active.
+
+grub2_nosmap_argument_absent and grub2_nosmep_argument_absent: the OVAL ORs
+absence in GRUB_CMDLINE_LINUX with a separate DEFAULT check; it can miss a
+disabling argument in DEFAULT when LINUX is empty. Review OVAL and fixes.
+Other grub2 argument rules: validate boot layout, kernel support, values and
+effects; CONFIG_PAGE_POISONING was disabled on the observed test kernel.
+
+accounts_polyinstantiated_tmp, accounts_polyinstantiated_var_tmp,
+sebool_polyinstantiation_enabled: validate effective namespace.conf fallback,
+SELinux policy and session coverage; the console isolation test is not a
+complete OVAL or remediation validation.
+
+package_dhcp_removed: checks exact RPM dhcp on Micro; verify the package name
+and remember that host RPM checks do not detect containerized DHCP servers.
+
+security_patches_up_to_date: references SUSE's external compressed OVAL feed;
+verify availability, scanner compatibility and transactional-update handling.
+
+SSSD, chrony, rsyslog, postfix and audit rules: review installation and
+service applicability, effective configuration and Micro-specific paths.
+Transactional/immutable-root behavior and reboot requirements need live tests.
+Kernel-config rules check build-time options; missing remediation normally
+requires a suitable supported kernel, not enabling a runtime fix blindly.
+
+NO EMITTED OVAL CHECK
+=====================
+
+NO EMITTED BASH REMEDIATION
+===========================
+accounts_password_minlen_login_defs [minimal, intermediary, enhanced, high]
+accounts_password_set_max_life_root [minimal, intermediary, enhanced, high]
+accounts_passwords_pam_faillock_deny_root [minimal, intermediary, enhanced, high]
+audit_rules_time_clock_settime [enhanced, high]
+file_permissions_unauthorized_sgid [minimal, intermediary, enhanced, high]
+file_permissions_unauthorized_suid [minimal, intermediary, enhanced, high]
+file_permissions_ungroupowned [minimal, intermediary, enhanced, high]
+grub2_nosmap_argument_absent [enhanced, high]
+grub2_nosmep_argument_absent [enhanced, high]
+grub2_password [intermediary, enhanced, high]
+grub2_uefi_password [intermediary, enhanced, high]
+install_PAE_kernel_on_x86-32 [enhanced, high]
+kernel_config_acpi_custom_method [high]
+kernel_config_binfmt_misc [high]
+kernel_config_bug [high]
+kernel_config_bug_on_data_corruption [high]
+kernel_config_compat_brk [high]
+kernel_config_compat_vdso [high]
+kernel_config_debug_credentials [high]
+kernel_config_debug_fs [high]
+kernel_config_debug_list [high]
+kernel_config_debug_notifiers [high]
+kernel_config_debug_sg [high]
+kernel_config_debug_wx [high]
+kernel_config_default_mmap_min_addr [high]
+kernel_config_devkmem [high]
+kernel_config_fortify_source [high]
+kernel_config_hardened_usercopy [high]
+kernel_config_hardened_usercopy_fallback [high]
+kernel_config_hibernation [high]
+kernel_config_ia32_emulation [high]
+kernel_config_kexec [high]
+kernel_config_legacy_ptys [high]
+kernel_config_legacy_vsyscall_none [high]
+kernel_config_legacy_vsyscall_xonly [high]
+kernel_config_module_sig [high]
+kernel_config_module_sig_all [high]
+kernel_config_module_sig_force [high]
+kernel_config_module_sig_hash [high]
+kernel_config_module_sig_key [high]
+kernel_config_module_sig_sha512 [high]
+kernel_config_page_poisoning [high]
+kernel_config_page_poisoning_no_sanity [high]
+kernel_config_page_poisoning_zero [high]
+kernel_config_page_table_isolation [high]
+kernel_config_panic_on_oops [high]
+kernel_config_panic_timeout [high]
+kernel_config_proc_kcore [high]
+kernel_config_randomize_base [high]
+kernel_config_randomize_memory [high]
+kernel_config_retpoline [high]
+kernel_config_sched_stack_end_check [high]
+kernel_config_seccomp [high]
+kernel_config_seccomp_filter [high]
+kernel_config_security [high]
+kernel_config_security_dmesg_restrict [high]
+kernel_config_security_writable_hooks [high]
+kernel_config_security_yama [high]
+kernel_config_slab_freelist_hardened [high]
+kernel_config_slab_freelist_random [high]
+kernel_config_slub_debug [high]
+kernel_config_stackprotector [high]
+kernel_config_stackprotector_strong [high]
+kernel_config_strict_kernel_rwx [high]
+kernel_config_strict_module_rwx [high]
+kernel_config_syn_cookies [high]
+kernel_config_unmap_kernel_at_el0 [high]
+kernel_config_vmap_stack [high]
+kernel_config_x86_vsyscall_emulation [high]
+no_files_unowned_by_user [minimal, intermediary, enhanced, high]
+partition_for_boot [intermediary, enhanced, high]
+partition_for_home [intermediary, enhanced, high]
+partition_for_opt [intermediary, enhanced, high]
+partition_for_srv [intermediary, enhanced, high]
+partition_for_usr [intermediary, enhanced, high]
+partition_for_var [intermediary, enhanced, high]
+partition_for_var_log [intermediary, enhanced, high]
+partition_for_var_log_audit [enhanced, high]
+partition_for_var_tmp [intermediary, enhanced, high]
+postfix_network_listening_disabled [intermediary, enhanced, high]
+prefer_64bit_os [enhanced, high]
+rsyslog_remote_loghost [enhanced, high]
+rsyslog_remote_tls [enhanced, high]
+rsyslog_remote_tls_cacert [enhanced, high]
+sebool_deny_execmem [high]
+service_chronyd_or_ntpd_enabled [enhanced, high]
+sssd_enable_pam_services [intermediary, enhanced, high]
+sssd_ldap_configure_tls_reqcert [intermediary, enhanced, high]
+sssd_ldap_start_tls [intermediary, enhanced, high]
+sudo_dedicated_group [enhanced, high]
+sudoers_explicit_command_args [intermediary, enhanced, high]
+sudoers_no_command_negation [intermediary, enhanced, high]
+sudoers_no_root_target [intermediary, enhanced, high]
+sysctl_kernel_modules_disabled [enhanced, high]
+
+NO EMITTED ANSIBLE REMEDIATION
+==============================
+accounts_password_minlen_login_defs [minimal, intermediary, enhanced, high]
+accounts_password_pam_retry [minimal, intermediary, enhanced, high]
+accounts_password_set_max_life_root [minimal, intermediary, enhanced, high]
+accounts_passwords_pam_faillock_deny [minimal, intermediary, enhanced, high]
+accounts_passwords_pam_faillock_deny_root [minimal, intermediary, enhanced, high]
+accounts_passwords_pam_faillock_interval [minimal, intermediary, enhanced, high]
+accounts_passwords_pam_faillock_unlock_time [minimal, intermediary, enhanced, high]
+accounts_polyinstantiated_tmp [intermediary, enhanced, high]
+accounts_polyinstantiated_var_tmp [intermediary, enhanced, high]
+audit_rules_privileged_commands [enhanced, high]
+file_permissions_unauthorized_sgid [minimal, intermediary, enhanced, high]
+file_permissions_unauthorized_suid [minimal, intermediary, enhanced, high]
+file_permissions_unauthorized_world_writable [minimal, intermediary, enhanced, high]
+file_permissions_ungroupowned [minimal, intermediary, enhanced, high]
+grub2_nosmap_argument_absent [enhanced, high]
+grub2_nosmep_argument_absent [enhanced, high]
+grub2_password [intermediary, enhanced, high]
+grub2_uefi_password [intermediary, enhanced, high]
+install_PAE_kernel_on_x86-32 [enhanced, high]
+kernel_config_acpi_custom_method [high]
+kernel_config_binfmt_misc [high]
+kernel_config_bug [high]
+kernel_config_bug_on_data_corruption [high]
+kernel_config_compat_brk [high]
+kernel_config_compat_vdso [high]
+kernel_config_debug_credentials [high]
+kernel_config_debug_fs [high]
+kernel_config_debug_list [high]
+kernel_config_debug_notifiers [high]
+kernel_config_debug_sg [high]
+kernel_config_debug_wx [high]
+kernel_config_default_mmap_min_addr [high]
+kernel_config_devkmem [high]
+kernel_config_fortify_source [high]
+kernel_config_hardened_usercopy [high]
+kernel_config_hardened_usercopy_fallback [high]
+kernel_config_hibernation [high]
+kernel_config_ia32_emulation [high]
+kernel_config_kexec [high]
+kernel_config_legacy_ptys [high]
+kernel_config_legacy_vsyscall_none [high]
+kernel_config_legacy_vsyscall_xonly [high]
+kernel_config_module_sig [high]
+kernel_config_module_sig_all [high]
+kernel_config_module_sig_force [high]
+kernel_config_module_sig_hash [high]
+kernel_config_module_sig_key [high]
+kernel_config_module_sig_sha512 [high]
+kernel_config_page_poisoning [high]
+kernel_config_page_poisoning_no_sanity [high]
+kernel_config_page_poisoning_zero [high]
+kernel_config_page_table_isolation [high]
+kernel_config_panic_on_oops [high]
+kernel_config_panic_timeout [high]
+kernel_config_proc_kcore [high]
+kernel_config_randomize_base [high]
+kernel_config_randomize_memory [high]
+kernel_config_retpoline [high]
+kernel_config_sched_stack_end_check [high]
+kernel_config_seccomp [high]
+kernel_config_seccomp_filter [high]
+kernel_config_security [high]
+kernel_config_security_dmesg_restrict [high]
+kernel_config_security_writable_hooks [high]
+kernel_config_security_yama [high]
+kernel_config_slab_freelist_hardened [high]
+kernel_config_slab_freelist_random [high]
+kernel_config_slub_debug [high]
+kernel_config_stackprotector [high]
+kernel_config_stackprotector_strong [high]
+kernel_config_strict_kernel_rwx [high]
+kernel_config_strict_module_rwx [high]
+kernel_config_syn_cookies [high]
+kernel_config_unmap_kernel_at_el0 [high]
+kernel_config_vmap_stack [high]
+kernel_config_x86_vsyscall_emulation [high]
+no_files_unowned_by_user [minimal, intermediary, enhanced, high]
+partition_for_boot [intermediary, enhanced, high]
+partition_for_home [intermediary, enhanced, high]
+partition_for_opt [intermediary, enhanced, high]
+partition_for_srv [intermediary, enhanced, high]
+partition_for_usr [intermediary, enhanced, high]
+partition_for_var [intermediary, enhanced, high]
+partition_for_var_log [intermediary, enhanced, high]
+partition_for_var_log_audit [enhanced, high]
+partition_for_var_tmp [intermediary, enhanced, high]
+postfix_network_listening_disabled [intermediary, enhanced, high]
+prefer_64bit_os [enhanced, high]
+rsyslog_remote_loghost [enhanced, high]
+rsyslog_remote_tls [enhanced, high]
+rsyslog_remote_tls_cacert [enhanced, high]
+sebool_deny_execmem [high]
+service_chronyd_or_ntpd_enabled [enhanced, high]
+sssd_ldap_configure_tls_reqcert [intermediary, enhanced, high]
+sssd_ldap_start_tls [intermediary, enhanced, high]
+sudo_dedicated_group [enhanced, high]
+sudoers_explicit_command_args [intermediary, enhanced, high]
+sudoers_no_command_negation [intermediary, enhanced, high]
+sudoers_no_root_target [intermediary, enhanced, high]
+sysctl_kernel_modules_disabled [enhanced, high]
+
+ALL SELECTED RULES
+==================
+Format: rule [levels] | OVAL | Bash | Ansible | manual OCIL
+accounts_password_minlen_login_defs [minimal, intermediary, enhanced, high] | yes | NO | NO | yes
+accounts_password_pam_dcredit [minimal, intermediary, enhanced, high] | yes | yes | yes | yes
+accounts_password_pam_lcredit [minimal, intermediary, enhanced, high] | yes | yes | yes | yes
+accounts_password_pam_minclass [minimal, intermediary, enhanced, high] | yes | yes | yes | yes
+accounts_password_pam_minlen [minimal, intermediary, enhanced, high] | yes | yes | yes | yes
+accounts_password_pam_ocredit [minimal, intermediary, enhanced, high] | yes | yes | yes | yes
+accounts_password_pam_pwhistory_remember [minimal, intermediary, enhanced, high] | yes | yes | yes | yes
+accounts_password_pam_retry [minimal, intermediary, enhanced, high] | yes | yes | NO | yes
+accounts_password_pam_ucredit [minimal, intermediary, enhanced, high] | yes | yes | yes | yes
+accounts_password_set_max_life_root [minimal, intermediary, enhanced, high] | yes | NO | NO | yes
+accounts_passwords_pam_faillock_deny [minimal, intermediary, enhanced, high] | yes | yes | NO | yes
+accounts_passwords_pam_faillock_deny_root [minimal, intermediary, enhanced, high] | yes | NO | NO | yes
+accounts_passwords_pam_faillock_interval [minimal, intermediary, enhanced, high] | yes | yes | NO | yes
+accounts_passwords_pam_faillock_unlock_time [minimal, intermediary, enhanced, high] | yes | yes | NO | yes
+accounts_polyinstantiated_tmp [intermediary, enhanced, high] | yes | yes | NO | yes
+accounts_polyinstantiated_var_tmp [intermediary, enhanced, high] | yes | yes | NO | yes
+accounts_tmout [intermediary, enhanced, high] | yes | yes | yes | yes
+accounts_umask_etc_bashrc [enhanced, high] | yes | yes | yes | yes
+accounts_umask_etc_login_defs [enhanced, high] | yes | yes | yes | yes
+accounts_umask_etc_profile [enhanced, high] | yes | yes | yes | yes
+accounts_user_dot_group_ownership [intermediary, enhanced, high] | yes | yes | yes | yes
+accounts_user_dot_user_ownership [intermediary, enhanced, high] | yes | yes | yes | yes
+accounts_users_home_files_groupownership [intermediary, enhanced, high] | yes | yes | yes | yes
+accounts_users_home_files_ownership [intermediary, enhanced, high] | yes | yes | yes | yes
+accounts_users_home_files_permissions [intermediary, enhanced, high] | yes | yes | yes | yes
+aide_build_database [intermediary, enhanced, high] | yes | yes | yes | yes
+aide_periodic_checking_systemd_timer [high] | yes | yes | yes | yes
+aide_scan_notification [high] | yes | yes | yes | yes
+aide_verify_acls [high] | yes | yes | yes | yes
+audit_rules_dac_modification_chmod [enhanced, high] | yes | yes | yes | yes
+audit_rules_dac_modification_chown [enhanced, high] | yes | yes | yes | yes
+audit_rules_dac_modification_fchmod [enhanced, high] | yes | yes | yes | yes
+audit_rules_dac_modification_fchmodat [enhanced, high] | yes | yes | yes | yes
+audit_rules_dac_modification_fchmodat2 [enhanced, high] | yes | yes | yes | yes
+audit_rules_dac_modification_fchown [enhanced, high] | yes | yes | yes | yes
+audit_rules_dac_modification_fchownat [enhanced, high] | yes | yes | yes | yes
+audit_rules_dac_modification_fremovexattr [enhanced, high] | yes | yes | yes | yes
+audit_rules_dac_modification_fsetxattr [enhanced, high] | yes | yes | yes | yes
+audit_rules_dac_modification_lchown [enhanced, high] | yes | yes | yes | yes
+audit_rules_dac_modification_lremovexattr [enhanced, high] | yes | yes | yes | yes
+audit_rules_dac_modification_lsetxattr [enhanced, high] | yes | yes | yes | yes
+audit_rules_dac_modification_removexattr [enhanced, high] | yes | yes | yes | yes
+audit_rules_dac_modification_setxattr [enhanced, high] | yes | yes | yes | yes
+audit_rules_dac_modification_umount2 [enhanced, high] | yes | yes | yes | yes
+audit_rules_file_deletion_events_rename [enhanced, high] | yes | yes | yes | yes
+audit_rules_file_deletion_events_renameat [enhanced, high] | yes | yes | yes | yes
+audit_rules_file_deletion_events_renameat2 [enhanced, high] | yes | yes | yes | yes
+audit_rules_file_deletion_events_rmdir [enhanced, high] | yes | yes | yes | yes
+audit_rules_file_deletion_events_unlink [enhanced, high] | yes | yes | yes | yes
+audit_rules_file_deletion_events_unlinkat [enhanced, high] | yes | yes | yes | yes
+audit_rules_kernel_module_loading_delete [enhanced, high] | yes | yes | yes | yes
+audit_rules_kernel_module_loading_finit [enhanced, high] | yes | yes | yes | yes
+audit_rules_kernel_module_loading_init [enhanced, high] | yes | yes | yes | yes
+audit_rules_login_events_faillock [enhanced, high] | yes | yes | yes | yes
+audit_rules_login_events_lastlog [enhanced, high] | yes | yes | yes | yes
+audit_rules_mac_modification [enhanced, high] | yes | yes | yes | yes
+audit_rules_mac_modification_etc_selinux [enhanced, high] | yes | yes | yes | yes
+audit_rules_media_export [enhanced, high] | yes | yes | yes | yes
+audit_rules_networkconfig_modification [enhanced, high] | yes | yes | yes | yes
+audit_rules_privileged_commands [enhanced, high] | yes | yes | NO | yes
+audit_rules_privileged_commands_insmod [enhanced, high] | yes | yes | yes | yes
+audit_rules_privileged_commands_kmod [enhanced, high] | yes | yes | yes | yes
+audit_rules_privileged_commands_modprobe [enhanced, high] | yes | yes | yes | yes
+audit_rules_privileged_commands_rmmod [enhanced, high] | yes | yes | yes | yes
+audit_rules_privileged_commands_sudo [intermediary, enhanced, high] | yes | yes | yes | yes
+audit_rules_session_events_btmp [enhanced, high] | yes | yes | yes | yes
+audit_rules_session_events_utmp [enhanced, high] | yes | yes | yes | yes
+audit_rules_session_events_wtmp [enhanced, high] | yes | yes | yes | yes
+audit_rules_sysadmin_actions [enhanced, high] | yes | yes | yes | yes
+audit_rules_time_adjtimex [enhanced, high] | yes | yes | yes | yes
+audit_rules_time_clock_settime [enhanced, high] | yes | NO | yes | yes
+audit_rules_time_stime [enhanced, high] | yes | yes | yes | yes
+audit_rules_time_watch_localtime [enhanced, high] | yes | yes | yes | yes
+audit_rules_unsuccessful_file_modification_creat [enhanced, high] | yes | yes | yes | yes
+audit_rules_unsuccessful_file_modification_ftruncate [enhanced, high] | yes | yes | yes | yes
+audit_rules_unsuccessful_file_modification_open [enhanced, high] | yes | yes | yes | yes
+audit_rules_unsuccessful_file_modification_openat [enhanced, high] | yes | yes | yes | yes
+audit_rules_unsuccessful_file_modification_truncate [enhanced, high] | yes | yes | yes | yes
+audit_rules_usergroup_modification_group [enhanced, high] | yes | yes | yes | yes
+audit_rules_usergroup_modification_gshadow [enhanced, high] | yes | yes | yes | yes
+audit_rules_usergroup_modification_opasswd [enhanced, high] | yes | yes | yes | yes
+audit_rules_usergroup_modification_passwd [enhanced, high] | yes | yes | yes | yes
+audit_rules_usergroup_modification_shadow [enhanced, high] | yes | yes | yes | yes
+audit_sudo_log_events [enhanced, high] | yes | yes | yes | yes
+chronyd_configure_pool_and_server [enhanced, high] | yes | yes | yes | yes
+chronyd_specify_remote_server [enhanced, high] | yes | yes | yes | yes
+dir_perms_world_writable_root_owned [minimal, intermediary, enhanced, high] | yes | yes | yes | yes
+dir_perms_world_writable_sticky_bits [minimal, intermediary, enhanced, high] | yes | yes | yes | yes
+dir_system_commands_group_root_owned [intermediary, enhanced, high] | yes | yes | yes | yes
+dir_system_commands_root_owned [intermediary, enhanced, high] | yes | yes | yes | yes
+directory_groupowner_etc_iptables [intermediary, enhanced, high] | yes | yes | yes | yes
+directory_groupowner_etc_nftables [intermediary, enhanced, high] | yes | yes | yes | yes
+directory_groupowner_etc_selinux [intermediary, enhanced, high] | yes | yes | yes | yes
+directory_groupowner_etc_sudoersd [intermediary, enhanced, high] | yes | yes | yes | yes
+directory_groupowner_etc_sysctld [intermediary, enhanced, high] | yes | yes | yes | yes
+directory_owner_etc_iptables [intermediary, enhanced, high] | yes | yes | yes | yes
+directory_owner_etc_nftables [intermediary, enhanced, high] | yes | yes | yes | yes
+directory_owner_etc_selinux [intermediary, enhanced, high] | yes | yes | yes | yes
+directory_owner_etc_sudoersd [intermediary, enhanced, high] | yes | yes | yes | yes
+directory_owner_etc_sysctld [intermediary, enhanced, high] | yes | yes | yes | yes
+directory_permissions_etc_iptables [intermediary, enhanced, high] | yes | yes | yes | yes
+directory_permissions_etc_nftables [intermediary, enhanced, high] | yes | yes | yes | yes
+directory_permissions_etc_selinux [intermediary, enhanced, high] | yes | yes | yes | yes
+directory_permissions_etc_sudoersd [intermediary, enhanced, high] | yes | yes | yes | yes
+directory_permissions_etc_sysctld [intermediary, enhanced, high] | yes | yes | yes | yes
+enable_pam_namespace [intermediary, enhanced, high] | yes | yes | yes | yes
+ensure_gpgcheck_globally_activated [minimal, intermediary, enhanced, high] | yes | yes | yes | yes
+ensure_gpgcheck_local_packages [minimal, intermediary, enhanced, high] | yes | yes | yes | yes
+ensure_gpgcheck_never_disabled [minimal, intermediary, enhanced, high] | yes | yes | yes | yes
+ensure_logrotate_activated [enhanced, high] | yes | yes | yes | yes
+file_groupowner_efi_grub2_cfg [enhanced, high] | yes | yes | yes | yes
+file_groupowner_efi_user_cfg [enhanced, high] | yes | yes | yes | yes
+file_groupowner_etc_chrony_keys [intermediary, enhanced, high] | yes | yes | yes | yes
+file_groupowner_etc_crypttab [intermediary, enhanced, high] | yes | yes | yes | yes
+file_groupowner_etc_group [intermediary, enhanced, high] | yes | yes | yes | yes
+file_groupowner_etc_gshadow [intermediary, enhanced, high] | yes | yes | yes | yes
+file_groupowner_etc_passwd [intermediary, enhanced, high] | yes | yes | yes | yes
+file_groupowner_etc_sestatus_conf [intermediary, enhanced, high] | yes | yes | yes | yes
+file_groupowner_etc_shadow [intermediary, enhanced, high] | yes | yes | yes | yes
+file_groupowner_etc_shells [intermediary, enhanced, high] | yes | yes | yes | yes
+file_groupowner_etc_sudoers [intermediary, enhanced, high] | yes | yes | yes | yes
+file_groupowner_grub2_cfg [enhanced, high] | yes | yes | yes | yes
+file_groupowner_sshd_config [intermediary, enhanced, high] | yes | yes | yes | yes
+file_groupowner_systemmap [enhanced, high] | yes | yes | yes | yes
+file_groupownership_sshd_private_key [intermediary, enhanced, high] | yes | yes | yes | yes
+file_groupownership_sshd_pub_key [intermediary, enhanced, high] | yes | yes | yes | yes
+file_groupownership_system_commands_dirs [intermediary, enhanced, high] | yes | yes | yes | yes
+file_owner_efi_grub2_cfg [enhanced, high] | yes | yes | yes | yes
+file_owner_efi_user_cfg [enhanced, high] | yes | yes | yes | yes
+file_owner_etc_chrony_keys [intermediary, enhanced, high] | yes | yes | yes | yes
+file_owner_etc_crypttab [intermediary, enhanced, high] | yes | yes | yes | yes
+file_owner_etc_group [intermediary, enhanced, high] | yes | yes | yes | yes
+file_owner_etc_gshadow [intermediary, enhanced, high] | yes | yes | yes | yes
+file_owner_etc_passwd [intermediary, enhanced, high] | yes | yes | yes | yes
+file_owner_etc_sestatus_conf [intermediary, enhanced, high] | yes | yes | yes | yes
+file_owner_etc_shadow [intermediary, enhanced, high] | yes | yes | yes | yes
+file_owner_etc_shells [intermediary, enhanced, high] | yes | yes | yes | yes
+file_owner_etc_sudoers [intermediary, enhanced, high] | yes | yes | yes | yes
+file_owner_grub2_cfg [enhanced, high] | yes | yes | yes | yes
+file_owner_sshd_config [intermediary, enhanced, high] | yes | yes | yes | yes
+file_owner_systemmap [enhanced, high] | yes | yes | yes | yes
+file_ownership_binary_dirs [intermediary, enhanced, high] | yes | yes | yes | yes
+file_ownership_sshd_private_key [intermediary, enhanced, high] | yes | yes | yes | yes
+file_ownership_sshd_pub_key [intermediary, enhanced, high] | yes | yes | yes | yes
+file_permission_user_init_files [intermediary, enhanced, high] | yes | yes | yes | yes
+file_permissions_binary_dirs [intermediary, enhanced, high] | yes | yes | yes | yes
+file_permissions_efi_grub2_cfg [enhanced, high] | yes | yes | yes | yes
+file_permissions_efi_user_cfg [enhanced, high] | yes | yes | yes | yes
+file_permissions_etc_chrony_keys [intermediary, enhanced, high] | yes | yes | yes | yes
+file_permissions_etc_crypttab [intermediary, enhanced, high] | yes | yes | yes | yes
+file_permissions_etc_group [intermediary, enhanced, high] | yes | yes | yes | yes
+file_permissions_etc_gshadow [intermediary, enhanced, high] | yes | yes | yes | yes
+file_permissions_etc_passwd [intermediary, enhanced, high] | yes | yes | yes | yes
+file_permissions_etc_sestatus_conf [intermediary, enhanced, high] | yes | yes | yes | yes
+file_permissions_etc_shadow [intermediary, enhanced, high] | yes | yes | yes | yes
+file_permissions_etc_shells [intermediary, enhanced, high] | yes | yes | yes | yes
+file_permissions_etc_sudoers [intermediary, enhanced, high] | yes | yes | yes | yes
+file_permissions_grub2_cfg [enhanced, high] | yes | yes | yes | yes
+file_permissions_sshd_config [intermediary, enhanced, high] | yes | yes | yes | yes
+file_permissions_sshd_private_key [intermediary, enhanced, high] | yes | yes | yes | yes
+file_permissions_sshd_pub_key [intermediary, enhanced, high] | yes | yes | yes | yes
+file_permissions_systemmap [enhanced, high] | yes | yes | yes | yes
+file_permissions_unauthorized_sgid [minimal, intermediary, enhanced, high] | yes | NO | NO | yes
+file_permissions_unauthorized_suid [minimal, intermediary, enhanced, high] | yes | NO | NO | yes
+file_permissions_unauthorized_world_writable [minimal, intermediary, enhanced, high] | yes | yes | NO | yes
+file_permissions_ungroupowned [minimal, intermediary, enhanced, high] | yes | NO | NO | yes
+grub2_enable_iommu_force [enhanced, high] | yes | yes | yes | yes
+grub2_l1tf_argument [intermediary, enhanced, high] | yes | yes | yes | yes
+grub2_mce_argument [intermediary, enhanced, high] | yes | yes | yes | yes
+grub2_mds_argument [intermediary, enhanced, high] | yes | yes | yes | yes
+grub2_nosmap_argument_absent [enhanced, high] | yes | NO | NO | yes
+grub2_nosmep_argument_absent [enhanced, high] | yes | NO | NO | yes
+grub2_page_alloc_shuffle_argument [intermediary, enhanced, high] | yes | yes | yes | yes
+grub2_page_poison_argument [intermediary, enhanced, high] | yes | yes | yes | yes
+grub2_password [intermediary, enhanced, high] | yes | NO | NO | yes
+grub2_pti_argument [intermediary, enhanced, high] | yes | yes | yes | yes
+grub2_rng_core_default_quality_argument [intermediary, enhanced, high] | yes | yes | yes | yes
+grub2_slab_nomerge_argument [intermediary, enhanced, high] | yes | yes | yes | yes
+grub2_slub_debug_argument [intermediary, enhanced, high] | yes | yes | yes | yes
+grub2_spec_store_bypass_disable_argument [intermediary, enhanced, high] | yes | yes | yes | yes
+grub2_spectre_v2_argument [intermediary, enhanced, high] | yes | yes | yes | yes
+grub2_uefi_password [intermediary, enhanced, high] | yes | NO | NO | yes
+install_PAE_kernel_on_x86-32 [enhanced, high] | yes | NO | NO | no
+kernel_config_acpi_custom_method [high] | yes | NO | NO | yes
+kernel_config_binfmt_misc [high] | yes | NO | NO | yes
+kernel_config_bug [high] | yes | NO | NO | yes
+kernel_config_bug_on_data_corruption [high] | yes | NO | NO | yes
+kernel_config_compat_brk [high] | yes | NO | NO | yes
+kernel_config_compat_vdso [high] | yes | NO | NO | yes
+kernel_config_debug_credentials [high] | yes | NO | NO | yes
+kernel_config_debug_fs [high] | yes | NO | NO | yes
+kernel_config_debug_list [high] | yes | NO | NO | yes
+kernel_config_debug_notifiers [high] | yes | NO | NO | yes
+kernel_config_debug_sg [high] | yes | NO | NO | yes
+kernel_config_debug_wx [high] | yes | NO | NO | yes
+kernel_config_default_mmap_min_addr [high] | yes | NO | NO | yes
+kernel_config_devkmem [high] | yes | NO | NO | yes
+kernel_config_fortify_source [high] | yes | NO | NO | yes
+kernel_config_hardened_usercopy [high] | yes | NO | NO | yes
+kernel_config_hardened_usercopy_fallback [high] | yes | NO | NO | yes
+kernel_config_hibernation [high] | yes | NO | NO | yes
+kernel_config_ia32_emulation [high] | yes | NO | NO | yes
+kernel_config_kexec [high] | yes | NO | NO | yes
+kernel_config_legacy_ptys [high] | yes | NO | NO | yes
+kernel_config_legacy_vsyscall_none [high] | yes | NO | NO | yes
+kernel_config_legacy_vsyscall_xonly [high] | yes | NO | NO | yes
+kernel_config_module_sig [high] | yes | NO | NO | yes
+kernel_config_module_sig_all [high] | yes | NO | NO | yes
+kernel_config_module_sig_force [high] | yes | NO | NO | yes
+kernel_config_module_sig_hash [high] | yes | NO | NO | yes
+kernel_config_module_sig_key [high] | yes | NO | NO | yes
+kernel_config_module_sig_sha512 [high] | yes | NO | NO | yes
+kernel_config_page_poisoning [high] | yes | NO | NO | yes
+kernel_config_page_poisoning_no_sanity [high] | yes | NO | NO | yes
+kernel_config_page_poisoning_zero [high] | yes | NO | NO | yes
+kernel_config_page_table_isolation [high] | yes | NO | NO | yes
+kernel_config_panic_on_oops [high] | yes | NO | NO | yes
+kernel_config_panic_timeout [high] | yes | NO | NO | yes
+kernel_config_proc_kcore [high] | yes | NO | NO | yes
+kernel_config_randomize_base [high] | yes | NO | NO | yes
+kernel_config_randomize_memory [high] | yes | NO | NO | yes
+kernel_config_retpoline [high] | yes | NO | NO | yes
+kernel_config_sched_stack_end_check [high] | yes | NO | NO | yes
+kernel_config_seccomp [high] | yes | NO | NO | yes
+kernel_config_seccomp_filter [high] | yes | NO | NO | yes
+kernel_config_security [high] | yes | NO | NO | yes
+kernel_config_security_dmesg_restrict [high] | yes | NO | NO | yes
+kernel_config_security_writable_hooks [high] | yes | NO | NO | yes
+kernel_config_security_yama [high] | yes | NO | NO | yes
+kernel_config_slab_freelist_hardened [high] | yes | NO | NO | yes
+kernel_config_slab_freelist_random [high] | yes | NO | NO | yes
+kernel_config_slub_debug [high] | yes | NO | NO | yes
+kernel_config_stackprotector [high] | yes | NO | NO | yes
+kernel_config_stackprotector_strong [high] | yes | NO | NO | yes
+kernel_config_strict_kernel_rwx [high] | yes | NO | NO | yes
+kernel_config_strict_module_rwx [high] | yes | NO | NO | yes
+kernel_config_syn_cookies [high] | yes | NO | NO | yes
+kernel_config_unmap_kernel_at_el0 [high] | yes | NO | NO | yes
+kernel_config_vmap_stack [high] | yes | NO | NO | yes
+kernel_config_x86_vsyscall_emulation [high] | yes | NO | NO | yes
+logind_session_timeout [intermediary, enhanced, high] | yes | yes | yes | yes
+mount_option_boot_noexec [intermediary, enhanced, high] | yes | yes | yes | yes
+mount_option_boot_nosuid [intermediary, enhanced, high] | yes | yes | yes | yes
+mount_option_home_noexec [intermediary, enhanced, high] | yes | yes | yes | yes
+mount_option_home_nosuid [intermediary, enhanced, high] | yes | yes | yes | yes
+mount_option_nodev_nonroot_local_partitions [intermediary, enhanced, high] | yes | yes | yes | yes
+mount_option_opt_nosuid [intermediary, enhanced, high] | yes | yes | yes | yes
+mount_option_srv_nosuid [intermediary, enhanced, high] | yes | yes | yes | yes
+mount_option_tmp_noexec [intermediary, enhanced, high] | yes | yes | yes | yes
+mount_option_tmp_nosuid [intermediary, enhanced, high] | yes | yes | yes | yes
+mount_option_var_log_noexec [intermediary, enhanced, high] | yes | yes | yes | yes
+mount_option_var_log_nosuid [intermediary, enhanced, high] | yes | yes | yes | yes
+mount_option_var_noexec [intermediary, enhanced, high] | yes | yes | yes | yes
+mount_option_var_nosuid [intermediary, enhanced, high] | yes | yes | yes | yes
+mount_option_var_tmp_noexec [intermediary, enhanced, high] | yes | yes | yes | yes
+mount_option_var_tmp_nosuid [intermediary, enhanced, high] | yes | yes | yes | yes
+no_direct_root_logins [intermediary, enhanced, high] | yes | yes | yes | yes
+no_files_unowned_by_user [minimal, intermediary, enhanced, high] | yes | NO | NO | yes
+package_aide_installed [intermediary, enhanced, high] | yes | yes | yes | yes
+package_audit_installed [intermediary, enhanced, high] | yes | yes | yes | yes
+package_chrony_installed [enhanced, high] | yes | yes | yes | yes
+package_dhcp_removed [minimal, intermediary, enhanced, high] | yes | yes | yes | yes
+package_logrotate_installed [enhanced, high] | yes | yes | yes | yes
+package_rsyslog-gnutls_installed [enhanced, high] | yes | yes | yes | yes
+package_sendmail_removed [minimal, intermediary, enhanced, high] | yes | yes | yes | yes
+package_setroubleshoot-plugins_removed [high] | yes | yes | yes | yes
+package_setroubleshoot-server_removed [high] | yes | yes | yes | yes
+package_setroubleshoot_removed [high] | yes | yes | yes | no
+package_sssd_installed [intermediary, enhanced, high] | yes | yes | yes | yes
+package_sudo_installed [intermediary, enhanced, high] | yes | yes | yes | yes
+package_telnet-server_removed [minimal, intermediary, enhanced, high] | yes | yes | yes | yes
+package_telnet_removed [minimal, intermediary, enhanced, high] | yes | yes | yes | yes
+package_tftp-server_removed [minimal, intermediary, enhanced, high] | yes | yes | yes | yes
+package_tftp_removed [minimal, intermediary, enhanced, high] | yes | yes | yes | yes
+partition_for_boot [intermediary, enhanced, high] | yes | NO | NO | yes
+partition_for_home [intermediary, enhanced, high] | yes | NO | NO | yes
+partition_for_opt [intermediary, enhanced, high] | yes | NO | NO | yes
+partition_for_srv [intermediary, enhanced, high] | yes | NO | NO | yes
+partition_for_usr [intermediary, enhanced, high] | yes | NO | NO | yes
+partition_for_var [intermediary, enhanced, high] | yes | NO | NO | yes
+partition_for_var_log [intermediary, enhanced, high] | yes | NO | NO | yes
+partition_for_var_log_audit [enhanced, high] | yes | NO | NO | yes
+partition_for_var_tmp [intermediary, enhanced, high] | yes | NO | NO | yes
+postfix_client_configure_mail_alias [intermediary, enhanced, high] | yes | yes | yes | yes
+postfix_network_listening_disabled [intermediary, enhanced, high] | yes | NO | NO | yes
+prefer_64bit_os [enhanced, high] | yes | NO | NO | yes
+rsyslog_filecreatemode [enhanced, high] | yes | yes | yes | yes
+rsyslog_files_groupownership [enhanced, high] | yes | yes | yes | yes
+rsyslog_files_ownership [enhanced, high] | yes | yes | yes | yes
+rsyslog_files_permissions [enhanced, high] | yes | yes | yes | yes
+rsyslog_remote_loghost [enhanced, high] | yes | NO | NO | yes
+rsyslog_remote_tls [enhanced, high] | yes | NO | NO | yes
+rsyslog_remote_tls_cacert [enhanced, high] | yes | NO | NO | yes
+sebool_deny_execmem [high] | yes | NO | NO | yes
+sebool_polyinstantiation_enabled [intermediary, enhanced, high] | yes | yes | yes | yes
+sebool_selinuxuser_execheap [high] | yes | yes | yes | yes
+sebool_selinuxuser_execstack [high] | yes | yes | yes | yes
+sebool_ssh_sysadm_login [high] | yes | yes | yes | yes
+security_patches_up_to_date [minimal, intermediary, enhanced, high] | external | yes | yes | no
+selinux_policytype [enhanced, high] | yes | yes | yes | yes
+selinux_state [intermediary, enhanced, high] | yes | yes | yes | yes
+service_auditd_enabled [intermediary, enhanced, high] | yes | yes | yes | yes
+service_chronyd_enabled [enhanced, high] | yes | yes | yes | yes
+service_chronyd_or_ntpd_enabled [enhanced, high] | yes | NO | NO | yes
+service_sssd_enabled [intermediary, enhanced, high] | yes | yes | yes | yes
+set_password_hashing_algorithm_systemauth [minimal, intermediary, enhanced, high] | yes | yes | yes | yes
+set_password_hashing_min_rounds_logindefs [minimal, intermediary, enhanced, high] | yes | yes | yes | yes
+sshd_disable_root_login [intermediary, enhanced, high] | yes | yes | yes | yes
+sssd_enable_pam_services [intermediary, enhanced, high] | yes | NO | yes | yes
+sssd_ldap_configure_tls_reqcert [intermediary, enhanced, high] | yes | NO | NO | yes
+sssd_ldap_start_tls [intermediary, enhanced, high] | yes | NO | NO | yes
+sudo_add_env_reset [intermediary, enhanced, high] | yes | yes | yes | yes
+sudo_add_ignore_dot [intermediary, enhanced, high] | yes | yes | yes | yes
+sudo_add_noexec [intermediary, enhanced, high] | yes | yes | yes | yes
+sudo_add_requiretty [intermediary, enhanced, high] | yes | yes | yes | yes
+sudo_add_umask [intermediary, enhanced, high] | yes | yes | yes | yes
+sudo_add_use_pty [intermediary, enhanced, high] | yes | yes | yes | yes
+sudo_dedicated_group [enhanced, high] | yes | NO | NO | yes
+sudoers_explicit_command_args [intermediary, enhanced, high] | yes | NO | NO | yes
+sudoers_no_command_negation [intermediary, enhanced, high] | yes | NO | NO | yes
+sudoers_no_root_target [intermediary, enhanced, high] | yes | NO | NO | yes
+sysctl_fs_protected_fifos [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_fs_protected_hardlinks [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_fs_protected_regular [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_fs_protected_symlinks [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_fs_suid_dumpable [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_kernel_dmesg_restrict [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_kernel_kptr_restrict [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_kernel_modules_disabled [enhanced, high] | yes | NO | NO | yes
+sysctl_kernel_panic_on_oops [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_kernel_perf_cpu_time_max_percent [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_kernel_perf_event_max_sample_rate [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_kernel_perf_event_paranoid [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_kernel_pid_max [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_kernel_randomize_va_space [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_kernel_sysrq [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_kernel_unprivileged_bpf_disabled [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_kernel_yama_ptrace_scope [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_core_bpf_jit_harden [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv4_conf_all_accept_local [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv4_conf_all_accept_redirects [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv4_conf_all_accept_source_route [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv4_conf_all_arp_filter [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv4_conf_all_arp_ignore [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv4_conf_all_drop_gratuitous_arp [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv4_conf_all_route_localnet [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv4_conf_all_rp_filter [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv4_conf_all_secure_redirects [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv4_conf_all_send_redirects [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv4_conf_all_shared_media [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv4_conf_default_accept_redirects [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv4_conf_default_accept_source_route [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv4_conf_default_rp_filter [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv4_conf_default_secure_redirects [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv4_conf_default_send_redirects [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv4_conf_default_shared_media [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv4_icmp_ignore_bogus_error_responses [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv4_ip_forward [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv4_ip_local_port_range [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv4_tcp_rfc1337 [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv4_tcp_syncookies [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv6_conf_all_accept_ra_defrtr [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv6_conf_all_accept_ra_pinfo [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv6_conf_all_accept_ra_rtr_pref [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv6_conf_all_accept_redirects [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv6_conf_all_accept_source_route [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv6_conf_all_autoconf [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv6_conf_all_max_addresses [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv6_conf_all_router_solicitations [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv6_conf_default_accept_ra_defrtr [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv6_conf_default_accept_ra_pinfo [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv6_conf_default_accept_ra_rtr_pref [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv6_conf_default_accept_redirects [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv6_conf_default_accept_source_route [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv6_conf_default_autoconf [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv6_conf_default_max_addresses [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_net_ipv6_conf_default_router_solicitations [intermediary, enhanced, high] | yes | yes | yes | yes
+sysctl_vm_mmap_min_addr [intermediary, enhanced, high] | yes | yes | yes | yes
+systemd_tmp_mount_enabled [intermediary, enhanced, high] | yes | yes | yes | yes
+timer_logrotate_enabled [enhanced, high] | yes | yes | yes | yes
